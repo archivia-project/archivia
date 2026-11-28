@@ -14,17 +14,53 @@ body{
  font-family:Inter,sans-serif;min-height:100vh
 }
 header{
- height:78px;padding:0 7%;display:flex;
+ min-height:78px;padding:12px 7%;display:flex;
  align-items:center;justify-content:space-between;
- border-bottom:1px solid #29251e;
- background:#0b0c10
+ gap:15px;border-bottom:1px solid #29251e;
+ background:#0b0c10;position:relative;z-index:10
 }
 .logo{
  color:#d8b875;text-decoration:none;
  font:700 25px Georgia,serif;letter-spacing:4px
 }
+.header-right{display:flex;align-items:center;gap:18px}
 .back{
  color:#cbb78f;text-decoration:none;font-size:12px
+}
+.account-wrap{position:relative}
+.account-btn{
+ background:transparent;border:1px solid #8d744d;
+ color:#dfc18a;padding:11px 16px;border-radius:4px;
+ font-size:10px;font-weight:700;letter-spacing:1.5px;
+ cursor:pointer
+}
+.account-btn:hover{background:#211d16}
+.account-menu{
+ display:none;position:absolute;right:0;top:calc(100% + 12px);
+ width:245px;padding:20px;background:#15161b;
+ border:1px solid #403625;border-radius:7px;
+ box-shadow:0 15px 40px #0009
+}
+.account-menu.open{display:block}
+.menu-name{
+ color:#e4c991;font:18px 'Playfair Display',serif;
+ overflow-wrap:anywhere
+}
+.menu-email{
+ color:#999;font-size:11px;margin:8px 0 17px;
+ overflow-wrap:anywhere
+}
+.menu-link,.menu-logout{
+ display:block;width:100%;padding:12px;text-align:center;
+ text-decoration:none;font-size:10px;font-weight:700;
+ letter-spacing:1.2px;border-radius:4px;cursor:pointer
+}
+.menu-link{
+ background:#d8b875;color:#111;margin-bottom:9px
+}
+.menu-logout{
+ background:transparent;border:1px solid #78603d;
+ color:#dfc18a
 }
 .container{max-width:1150px;margin:auto;padding:55px 24px}
 .eyebrow{color:#c9a96c;font-size:10px;letter-spacing:3px}
@@ -41,7 +77,7 @@ h1{
 }
 .avatar{
  width:58px;height:58px;border-radius:50%;
- display:grid;place-items:center;
+ display:grid;place-items:center;flex-shrink:0;
  background:#302718;color:#e2c58d;
  font:25px Georgia,serif
 }
@@ -76,9 +112,9 @@ h1{
 .item{
  padding:15px;background:#1a1b20;border-radius:6px;
  display:flex;justify-content:space-between;gap:12px;
- font-size:13px
+ font-size:13px;overflow-wrap:anywhere
 }
-.item small{color:#999}
+.item small{color:#999;flex-shrink:0}
 .gold{color:#d8b875}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{
@@ -96,10 +132,17 @@ footer{
 @media(max-width:750px){
  .stats{grid-template-columns:repeat(2,1fr)}
  .container{padding:38px 17px}
- header{padding:0 18px}
+ header{padding:12px 18px}
+ .header-right{gap:10px}
+ .back{font-size:10px}
+ .logo{font-size:21px}
+ .account-btn{padding:10px;font-size:9px}
 }
-@media(max-width:380px){
+@media(max-width:420px){
+ .back{display:none}
  .stats{grid-template-columns:1fr}
+ .profile{padding:17px}
+ .account-menu{width:220px}
 }
 </style>
 </head>
@@ -107,7 +150,23 @@ footer{
 <body>
 <header>
  <a class="logo" href="index.html">ARCHIVIA</a>
- <a class="back" href="index.html">← BACK TO HOME</a>
+
+ <div class="header-right">
+  <a class="back" href="index.html">← BACK TO HOME</a>
+
+  <div class="account-wrap">
+   <button class="account-btn" id="account-toggle">
+    MY ACCOUNT ▾
+   </button>
+
+   <div class="account-menu" id="account-menu">
+    <div class="menu-name" id="menu-name">ARCHIVIA Member</div>
+    <div class="menu-email" id="menu-email"></div>
+    <a href="index.html" class="menu-link">OPEN HOME</a>
+    <button class="menu-logout" id="menu-logout">LOG OUT</button>
+   </div>
+  </div>
+ </div>
 </header>
 
 <main class="container">
@@ -207,15 +266,43 @@ function showEmpty(id,icon,message){
  $(id).innerHTML=`<div class="empty"><span>${icon}</span>${message}</div>`;
 }
 
+$("account-toggle").addEventListener("click",()=>{
+ $("account-menu").classList.toggle("open");
+});
+
+document.addEventListener("click",event=>{
+ if(!event.target.closest(".account-wrap")){
+  $("account-menu").classList.remove("open");
+ }
+});
+
+async function logoutUser(){
+ try{
+  await signOut(auth);
+  location.replace("index.html");
+ }catch(error){
+  console.error("ARCHIVIA logout:",error);
+  $("status").textContent="Logout failed. Please try again.";
+ }
+}
+
+$("logout").addEventListener("click",logoutUser);
+$("menu-logout").addEventListener("click",logoutUser);
+
 onAuthStateChanged(auth,async user=>{
  if(!user){
   location.replace("index.html");
   return;
  }
 
- $("user-name").textContent=user.displayName||"ARCHIVIA Member";
- $("user-email").textContent=user.email||"";
- $("avatar").textContent=(user.displayName||"A").charAt(0).toUpperCase();
+ const displayName=user.displayName||"ARCHIVIA Member";
+ const email=user.email||"";
+
+ $("user-name").textContent=displayName;
+ $("user-email").textContent=email;
+ $("avatar").textContent=displayName.charAt(0).toUpperCase();
+ $("menu-name").textContent=displayName;
+ $("menu-email").textContent=email;
 
  try{
   const userRef=doc(db,"users",user.uid);
@@ -283,15 +370,6 @@ onAuthStateChanged(auth,async user=>{
   console.error("ARCHIVIA dashboard:",error);
   $("status").textContent=
    "Could not load your library. Please refresh and try again.";
- }
-});
-
-$("logout").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
-  location.replace("index.html");
- }catch(error){
-  $("status").textContent="Logout failed. Please try again.";
  }
 });
 </script>
