@@ -1,10 +1,13 @@
-
 // ========================================
 // ARCHIVIA — FIREBASE AUTHENTICATION
 // PREMIUM ACCOUNT + PROFILE PHOTO SYSTEM
 // ========================================
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  initializeApp,
+  getApps,
+  getApp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
   getAuth,
@@ -39,7 +42,9 @@ const firebaseConfig = {
 
 // 2. INITIALIZE FIREBASE
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
@@ -1104,3 +1109,4 @@ onAuthStateChanged(auth, async user => {
 });
 
 console.log("ARCHIVIA Authentication initialized.");
+ ok ??
