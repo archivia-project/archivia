@@ -1,7 +1,7 @@
 
 // ========================================
 // ARCHIVIA — FIREBASE AUTHENTICATION
-// PREMIUM HEADER + ACCOUNT MENU
+// PREMIUM ACCOUNT + PROFILE PHOTO SYSTEM
 // ========================================
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -19,6 +19,13 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 // 1. FIREBASE CONFIGURATION
 
 const firebaseConfig = {
@@ -34,6 +41,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 auth.languageCode = "en";
@@ -48,7 +56,7 @@ if (!header || !logo || !nav) {
   console.error("ARCHIVIA: Header elements not found.");
 }
 
-// 4. CREATE ACCOUNT BUTTON
+// 4. ACCOUNT BUTTON
 
 const accountButton = document.createElement("button");
 
@@ -58,24 +66,19 @@ accountButton.type = "button";
 accountButton.textContent = "♙ LOGIN";
 accountButton.setAttribute("aria-expanded", "false");
 
-if (header) {
-  header.appendChild(accountButton);
-}
+if (header) header.appendChild(accountButton);
 
-// 5. PREMIUM HEADER + AUTH STYLES
+// 5. STYLES
 
 const authStyles = document.createElement("style");
 
 authStyles.textContent = `
-
-/* HEADER LAYOUT */
 
 header {
   position: sticky;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: sticky;
   isolation: isolate;
 }
 
@@ -102,8 +105,6 @@ header nav a {
   font-size: 12px;
   letter-spacing: 1px;
 }
-
-/* ACCOUNT BUTTON */
 
 .archivia-account-button {
   display: inline-flex;
@@ -166,14 +167,8 @@ header nav a {
 }
 
 @keyframes archiviaAuthIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .archivia-auth-close {
@@ -298,7 +293,7 @@ header nav a {
   display: block;
 }
 
-/* PROFILE DROPDOWN */
+/* PROFILE MENU */
 
 .archivia-profile-menu {
   display: none;
@@ -307,6 +302,8 @@ header nav a {
   right: 8%;
   z-index: 100000;
   width: 270px;
+  max-height: 80vh;
+  overflow-y: auto;
   padding: 22px;
   background: linear-gradient(145deg,#1b1c22,#0a0b0f);
   border: 1px solid rgba(195,161,106,.45);
@@ -320,14 +317,46 @@ header nav a {
 }
 
 @keyframes archiviaMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PROFILE PHOTO */
+
+.archivia-profile-avatar-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.archivia-profile-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c3a16a;
+  background: #24242a;
+  margin-bottom: 12px;
+}
+
+.archivia-photo-edit,
+.archivia-photo-remove {
+  color: #e0c27a;
+  background: transparent;
+  border: 1px solid #8d7046;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin: 4px;
+  font-family: Inter,sans-serif;
+}
+
+.archivia-photo-edit:hover,
+.archivia-photo-remove:hover {
+  background: rgba(195,161,106,.12);
 }
 
 .archivia-profile-name {
@@ -367,10 +396,6 @@ header nav a {
   letter-spacing: 1px;
 }
 
-.archivia-profile-dashboard:hover {
-  filter: brightness(1.12);
-}
-
 .archivia-profile-logout {
   width: 100%;
   padding: 13px;
@@ -388,7 +413,7 @@ header nav a {
   background: rgba(195,161,106,.12);
 }
 
-/* MOBILE HEADER */
+/* MOBILE */
 
 @media(max-width:850px) {
   header {
@@ -396,13 +421,8 @@ header nav a {
     padding-right: 4% !important;
   }
 
-  header nav {
-    gap: 17px;
-  }
-
-  header nav a {
-    font-size: 10px;
-  }
+  header nav { gap: 17px; }
+  header nav a { font-size: 10px; }
 
   .archivia-account-button {
     padding: 10px 12px;
@@ -419,8 +439,6 @@ header nav a {
     margin-left: 7px;
   }
 }
-
-/* SMALL MOBILE */
 
 @media(max-width:560px) {
   header {
@@ -441,9 +459,7 @@ header nav a {
     gap: 28px;
   }
 
-  header nav a {
-    font-size: 11px;
-  }
+  header nav a { font-size: 11px; }
 
   .archivia-account-button {
     margin-left: auto;
@@ -466,14 +482,13 @@ header nav a {
 
 document.head.appendChild(authStyles);
 
-// 6. CREATE LOGIN WINDOW
+// 6. LOGIN WINDOW
 
 const modal = document.createElement("div");
 modal.className = "archivia-modal";
 
 modal.innerHTML = `
   <div class="archivia-auth-card">
-
     <button class="archivia-auth-close" type="button"
       aria-label="Close">&times;</button>
 
@@ -488,7 +503,6 @@ modal.innerHTML = `
     </p>
 
     <form id="archivia-auth-form">
-
       <input class="archivia-auth-field"
         id="auth-name" type="text"
         placeholder="Full Name" autocomplete="name"
@@ -519,7 +533,6 @@ modal.innerHTML = `
         id="auth-submit" type="submit">
         SIGN IN
       </button>
-
     </form>
 
     <button class="archivia-auth-google"
@@ -538,7 +551,6 @@ modal.innerHTML = `
         Create Account
       </button>
     </div>
-
   </div>
 `;
 
@@ -550,6 +562,28 @@ const profileMenu = document.createElement("div");
 profileMenu.className = "archivia-profile-menu";
 
 profileMenu.innerHTML = `
+  <div class="archivia-profile-avatar-area">
+    <img id="profile-photo"
+      class="archivia-profile-photo"
+      alt="Profile Photo">
+
+    <label for="profile-photo-input"
+      class="archivia-photo-edit">
+      CHANGE PHOTO
+    </label>
+
+    <input type="file"
+      id="profile-photo-input"
+      accept="image/jpeg,image/png,image/webp"
+      hidden>
+
+    <button id="profile-photo-remove"
+      class="archivia-photo-remove"
+      type="button">
+      REMOVE PHOTO
+    </button>
+  </div>
+
   <div class="archivia-profile-name" id="profile-name">
     ARCHIVIA Member
   </div>
@@ -586,9 +620,13 @@ const title = document.getElementById("auth-title");
 const subtitle = document.getElementById("auth-subtitle");
 const closeButton = modal.querySelector(".archivia-auth-close");
 
+const profilePhoto = document.getElementById("profile-photo");
+const profilePhotoInput = document.getElementById("profile-photo-input");
+const profilePhotoRemove = document.getElementById("profile-photo-remove");
+
 let currentMode = "login";
 
-// 9. MESSAGE HANDLER
+// 9. MESSAGE HANDLERS
 
 function showMessage(message) {
   messageBox.textContent = message;
@@ -621,14 +659,200 @@ function friendlyError(error) {
     "auth/network-request-failed":
       "Network problem. Check your internet connection.",
     "auth/too-many-requests":
-      "Too many attempts. Please wait and try again."
+      "Too many attempts. Please wait and try again.",
+    "permission-denied":
+      "Permission denied. Please check your Firestore rules.",
+    "resource-exhausted":
+      "Storage limit reached. Try a smaller photo."
   };
 
   return errors[error.code] ||
     "Something went wrong. Please try again.";
 }
 
-// 10. OPEN AND CLOSE
+// 10. PROFILE PHOTO SYSTEM
+
+const defaultAvatar = "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
+      <rect width="100%" height="100%" fill="#24242a"/>
+      <circle cx="128" cy="94" r="45" fill="#c3a16a"/>
+      <path d="M38 256c8-62 42-92 90-92s82 30 90 92"
+        fill="#c3a16a"/>
+    </svg>
+  `);
+
+function showProfilePhoto(url) {
+  profilePhoto.src = url || defaultAvatar;
+}
+
+async function loadProfilePhoto(user) {
+  showProfilePhoto(user.photoURL || defaultAvatar);
+
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const snapshot = await getDoc(userRef);
+
+    if (auth.currentUser?.uid !== user.uid) return;
+
+    if (snapshot.exists()) {
+      const savedPhoto = snapshot.data().profilePhotoData;
+
+      if (typeof savedPhoto === "string" &&
+          savedPhoto.startsWith("data:image/")) {
+        showProfilePhoto(savedPhoto);
+      }
+    }
+  } catch (error) {
+    console.error("ARCHIVIA profile photo load:", error);
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const imageURL = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        const size = 256;
+
+        canvas.width = size;
+        canvas.height = size;
+
+        const context = canvas.getContext("2d");
+
+        const cropSize = Math.min(image.width, image.height);
+        const sx = (image.width - cropSize) / 2;
+        const sy = (image.height - cropSize) / 2;
+
+        context.drawImage(
+          image,
+          sx, sy, cropSize, cropSize,
+          0, 0, size, size
+        );
+
+        canvas.toBlob(blob => {
+          URL.revokeObjectURL(imageURL);
+
+          if (!blob) {
+            reject(new Error("Could not compress image."));
+            return;
+          }
+
+          if (blob.size > 120 * 1024) {
+            reject(new Error(
+              "Photo is too large after compression. Try another image."
+            ));
+            return;
+          }
+
+          const reader = new FileReader();
+
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(
+            new Error("Could not read the photo.")
+          );
+
+          reader.readAsDataURL(blob);
+
+        }, "image/jpeg", 0.72);
+
+      } catch (error) {
+        URL.revokeObjectURL(imageURL);
+        reject(error);
+      }
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(imageURL);
+      reject(new Error("Could not open this image."));
+    };
+
+    image.src = imageURL;
+  });
+}
+
+profilePhotoInput.addEventListener("change", async () => {
+  const file = profilePhotoInput.files?.[0];
+  const user = auth.currentUser;
+
+  if (!file || !user) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    alert("Please select a JPG, PNG or WebP image.");
+    profilePhotoInput.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please choose a photo smaller than 5 MB.");
+    profilePhotoInput.value = "";
+    return;
+  }
+
+  profilePhotoRemove.disabled = true;
+  profilePhotoInput.disabled = true;
+
+  try {
+    const compressedPhoto = await compressImage(file);
+
+    await setDoc(
+      doc(db, "users", user.uid),
+      { profilePhotoData: compressedPhoto },
+      { merge: true }
+    );
+
+    if (auth.currentUser?.uid === user.uid) {
+      showProfilePhoto(compressedPhoto);
+      alert("Profile photo updated successfully!");
+    }
+
+  } catch (error) {
+    console.error("ARCHIVIA photo upload:", error);
+    alert(error.message || friendlyError(error));
+  } finally {
+    profilePhotoInput.value = "";
+    profilePhotoInput.disabled = false;
+    profilePhotoRemove.disabled = false;
+  }
+});
+
+profilePhotoRemove.addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to remove your profile photo?"
+  );
+
+  if (!confirmed) return;
+
+  profilePhotoRemove.disabled = true;
+
+  try {
+    await setDoc(
+      doc(db, "users", user.uid),
+      { profilePhotoData: null },
+      { merge: true }
+    );
+
+    if (auth.currentUser?.uid === user.uid) {
+      showProfilePhoto(user.photoURL || defaultAvatar);
+      alert("Profile photo removed.");
+    }
+
+  } catch (error) {
+    console.error("ARCHIVIA photo remove:", error);
+    alert(friendlyError(error));
+  } finally {
+    profilePhotoRemove.disabled = false;
+  }
+});
+
+// 11. OPEN AND CLOSE
 
 function openAuth() {
   profileMenu.classList.remove("open");
@@ -676,7 +900,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// 11. LOGIN / SIGNUP VIEW
+// 12. LOGIN / SIGNUP VIEW
 
 function updateAuthView() {
   clearMessage();
@@ -714,7 +938,7 @@ switchButton.addEventListener("click", () => {
   updateAuthView();
 });
 
-// 12. EMAIL SIGNUP AND LOGIN
+// 13. EMAIL SIGNUP AND LOGIN
 
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -793,7 +1017,7 @@ authForm.addEventListener("submit", async event => {
   }
 });
 
-// 13. GOOGLE LOGIN
+// 14. GOOGLE LOGIN
 
 googleButton.addEventListener("click", async () => {
   clearMessage();
@@ -811,7 +1035,7 @@ googleButton.addEventListener("click", async () => {
   }
 });
 
-// 14. FORGOT PASSWORD
+// 15. FORGOT PASSWORD
 
 forgotButton.addEventListener("click", async () => {
   clearMessage();
@@ -835,7 +1059,7 @@ forgotButton.addEventListener("click", async () => {
   }
 });
 
-// 15. LOGOUT
+// 16. LOGOUT
 
 document.getElementById("profile-logout")
   .addEventListener("click", async () => {
@@ -847,7 +1071,7 @@ document.getElementById("profile-logout")
     }
   });
 
-// 16. CLOSE DROPDOWN WHEN CLICKING OUTSIDE
+// 17. CLOSE DROPDOWN OUTSIDE
 
 document.addEventListener("click", event => {
   if (
@@ -858,9 +1082,9 @@ document.addEventListener("click", event => {
   }
 });
 
-// 17. AUTHENTICATION STATE
+// 18. AUTHENTICATION STATE
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   if (user) {
     accountButton.textContent = "♙ MY ACCOUNT";
 
@@ -870,9 +1094,12 @@ onAuthStateChanged(auth, user => {
     document.getElementById("profile-email").textContent =
       user.email || "";
 
+    await loadProfilePhoto(user);
+
   } else {
     accountButton.textContent = "♙ LOGIN";
     closeProfileMenu();
+    showProfilePhoto(defaultAvatar);
   }
 });
 
