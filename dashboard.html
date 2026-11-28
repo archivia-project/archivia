@@ -4,150 +4,392 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
 <title>My Dashboard | ARCHIVIA</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#08090c;color:#eee9df;
- font-family:Inter,sans-serif;min-height:100vh
+:root{
+ --bg:#08090c;
+ --panel:#121318;
+ --panel2:#191a20;
+ --gold:#d8b875;
+ --gold2:#e8d1a0;
+ --muted:#99958d;
+ --border:rgba(216,184,117,.22);
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:#eee9df;
+ font-family:Inter,sans-serif;
+ min-height:100vh;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
 header{
- min-height:78px;padding:12px 7%;display:flex;
- align-items:center;justify-content:space-between;
- gap:15px;border-bottom:1px solid #29251e;
- background:#0b0c10;position:relative;z-index:10
+ min-height:82px;
+ padding:12px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border-bottom:1px solid #29251e;
+ background:rgba(11,12,16,.94);
+ position:sticky;
+ top:0;
+ z-index:100;
+ backdrop-filter:blur(15px);
 }
 .logo{
- color:#d8b875;text-decoration:none;
- font:700 25px Georgia,serif;letter-spacing:4px
+ color:var(--gold);
+ font:700 25px Georgia,serif;
+ letter-spacing:4px;
 }
-.header-right{display:flex;align-items:center;gap:18px}
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:22px;
+}
 .back{
- color:#cbb78f;text-decoration:none;font-size:12px
+ color:#cbb78f;
+ font-size:10px;
+ letter-spacing:1.5px;
 }
 .account-wrap{position:relative}
 .account-btn{
- background:transparent;border:1px solid #8d744d;
- color:#dfc18a;padding:11px 16px;border-radius:4px;
- font-size:10px;font-weight:700;letter-spacing:1.5px;
- cursor:pointer
+ background:transparent;
+ border:1px solid #8d744d;
+ color:#dfc18a;
+ padding:12px 17px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1.5px;
 }
 .account-btn:hover{background:#211d16}
 .account-menu{
- display:none;position:absolute;right:0;top:calc(100% + 12px);
- width:245px;padding:20px;background:#15161b;
- border:1px solid #403625;border-radius:7px;
- box-shadow:0 15px 40px #0009
+ display:none;
+ position:absolute;
+ right:0;
+ top:calc(100% + 12px);
+ width:260px;
+ padding:20px;
+ background:#15161b;
+ border:1px solid #403625;
+ border-radius:8px;
+ box-shadow:0 15px 40px #0009;
 }
 .account-menu.open{display:block}
 .menu-name{
- color:#e4c991;font:18px 'Playfair Display',serif;
- overflow-wrap:anywhere
+ color:#e4c991;
+ font:18px 'Playfair Display',serif;
+ overflow-wrap:anywhere;
 }
 .menu-email{
- color:#999;font-size:11px;margin:8px 0 17px;
- overflow-wrap:anywhere
+ color:#999;
+ font-size:11px;
+ margin:8px 0 17px;
+ overflow-wrap:anywhere;
 }
 .menu-link,.menu-logout{
- display:block;width:100%;padding:12px;text-align:center;
- text-decoration:none;font-size:10px;font-weight:700;
- letter-spacing:1.2px;border-radius:4px;cursor:pointer
+ display:block;
+ width:100%;
+ padding:13px;
+ text-align:center;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1.2px;
+ border-radius:4px;
 }
 .menu-link{
- background:#d8b875;color:#111;margin-bottom:9px
+ background:var(--gold);
+ color:#111;
+ margin-bottom:9px;
 }
 .menu-logout{
- background:transparent;border:1px solid #78603d;
- color:#dfc18a
+ background:transparent;
+ border:1px solid #78603d;
+ color:#dfc18a;
 }
-.container{max-width:1150px;margin:auto;padding:55px 24px}
-.eyebrow{color:#c9a96c;font-size:10px;letter-spacing:3px}
+.container{
+ max-width:1160px;
+ margin:auto;
+ padding:65px 25px 75px;
+}
+.hero{
+ position:relative;
+ overflow:hidden;
+ padding:42px 0 35px;
+ border-bottom:1px solid var(--border);
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ right:-100px;
+ top:-170px;
+ background:radial-gradient(circle,rgba(216,184,117,.12),transparent 70%);
+ pointer-events:none;
+}
+.eyebrow{
+ color:#c9a96c;
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:600;
+}
 h1{
- font:600 clamp(30px,5vw,46px) 'Playfair Display',serif;
- margin:12px 0
+ font:600 clamp(35px,5vw,55px) 'Playfair Display',serif;
+ margin:15px 0 12px;
 }
-.subtitle{color:#99958d;font-size:13px;line-height:1.8}
+.subtitle{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
 .profile{
- display:flex;align-items:center;gap:18px;
- margin:35px 0;padding:24px;
- background:linear-gradient(120deg,#17171a,#101115);
- border:1px solid #393126;border-radius:10px
+ display:flex;
+ align-items:center;
+ gap:23px;
+ margin:35px 0 45px;
+ padding:27px;
+ background:linear-gradient(120deg,#19191d,#101115);
+ border:1px solid #393126;
+ border-radius:10px;
+}
+.avatar-area{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ flex-shrink:0;
+ gap:9px;
 }
 .avatar{
- width:58px;height:58px;border-radius:50%;
- display:grid;place-items:center;flex-shrink:0;
- background:#302718;color:#e2c58d;
- font:25px Georgia,serif
+ width:88px;
+ height:88px;
+ border-radius:50%;
+ object-fit:cover;
+ display:grid;
+ place-items:center;
+ background:#302718;
+ color:#e2c58d;
+ border:2px solid var(--gold);
+ font:30px Georgia,serif;
 }
-.profile h2{font:20px 'Playfair Display',serif}
-.profile p{color:#999;font-size:12px;margin-top:7px;overflow-wrap:anywhere}
+.photo-btn{
+ color:var(--gold);
+ background:transparent;
+ border:1px solid #78603d;
+ border-radius:4px;
+ padding:8px 10px;
+ font-size:9px;
+ letter-spacing:1px;
+}
+.photo-btn:hover{background:#282117}
+.remove-photo{
+ border:0;
+ color:#a9a198;
+ background:transparent;
+ font-size:9px;
+}
+.profile-info{min-width:0}
+.profile h2{
+ font:23px 'Playfair Display',serif;
+ overflow-wrap:anywhere;
+}
+.profile p{
+ color:#999;
+ font-size:12px;
+ margin-top:8px;
+ overflow-wrap:anywhere;
+}
+.member-label{
+ display:inline-block;
+ color:var(--gold);
+ border:1px solid var(--border);
+ padding:6px 10px;
+ border-radius:30px;
+ font-size:9px;
+ letter-spacing:1px;
+ margin-top:12px;
+}
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin:48px 0 19px;
+}
 .section-title{
- font:23px 'Playfair Display',serif;margin:38px 0 18px
+ font:24px 'Playfair Display',serif;
+}
+.section-note{
+ color:#77736b;
+ font-size:10px;
 }
 .stats{
- display:grid;grid-template-columns:repeat(4,1fr);gap:15px
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
 }
 .stat{
- background:#14151a;border:1px solid #302b23;
- border-radius:9px;padding:23px
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(145deg,#17181d,#101115);
+ border:1px solid #302b23;
+ border-radius:9px;
+ padding:25px;
+ transition:.25s ease;
 }
-.stat-icon{color:#d8b875;font-size:20px}
+.stat:hover{
+ border-color:#9b7d4d;
+ transform:translateY(-3px);
+}
+.stat-icon{
+ color:var(--gold);
+ font-size:22px;
+}
 .stat-number{
- font:27px 'Playfair Display',serif;
- margin:15px 0 7px
+ font:30px 'Playfair Display',serif;
+ margin:17px 0 8px;
+ color:#f0e7d6;
 }
-.stat-label{font-size:10px;letter-spacing:1.3px;color:#999}
+.stat-label{
+ font-size:9px;
+ letter-spacing:1.5px;
+ color:#999;
+}
 .panel{
- background:#121318;border:1px solid #302b23;
- border-radius:9px;padding:25px;margin-top:15px
+ background:var(--panel);
+ border:1px solid #302b23;
+ border-radius:9px;
+ padding:25px;
 }
-.empty{
- text-align:center;padding:30px 10px;color:#89857d;
- font-size:13px;line-height:2
-}
-.empty span{display:block;font-size:27px;margin-bottom:10px}
 .items{display:grid;gap:12px}
 .item{
- padding:15px;background:#1a1b20;border-radius:6px;
- display:flex;justify-content:space-between;gap:12px;
- font-size:13px;overflow-wrap:anywhere
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ padding:17px;
+ background:#1a1b20;
+ border:1px solid transparent;
+ border-radius:6px;
+ transition:.2s;
 }
-.item small{color:#999;flex-shrink:0}
-.gold{color:#d8b875}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.item:hover{border-color:var(--border)}
+.item-title{
+ min-width:0;
+ color:#e8dfd0;
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+.item small{
+ color:#a58d64;
+ font-size:9px;
+ letter-spacing:1px;
+ flex-shrink:0;
+}
+.item a{
+ display:inline-block;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:1px;
+ flex-shrink:0;
+}
+.empty{
+ text-align:center;
+ padding:38px 10px;
+ color:#89857d;
+ font-size:12px;
+ line-height:2;
+}
+.empty span{
+ display:block;
+ font-size:29px;
+ color:var(--gold);
+ margin-bottom:10px;
+}
+.actions{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:35px;
+}
 .btn{
- padding:12px 19px;border:1px solid #9b7d4d;
- background:transparent;color:#dfc18a;
- text-decoration:none;font-size:11px;
- letter-spacing:1px;border-radius:4px;cursor:pointer
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ padding:13px 20px;
+ border:1px solid #9b7d4d;
+ background:transparent;
+ color:#dfc18a;
+ font-size:10px;
+ letter-spacing:1.2px;
+ border-radius:4px;
 }
-.btn.primary{background:#d8b875;color:#111;border:0}
+.btn:hover{background:#211d16}
+.btn.primary{
+ background:linear-gradient(135deg,#f0d6a2,#c3a16a);
+ color:#111;
+ border:0;
+ font-weight:700;
+}
+.btn.danger{border-color:#784747;color:#d99b9b}
+#status{
+ color:#c9a96c;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:23px;
+}
 footer{
- text-align:center;padding:35px;color:#716d65;
- font-size:10px;letter-spacing:2px;border-top:1px solid #25231f
+ text-align:center;
+ padding:35px 15px;
+ color:#716d65;
+ font-size:10px;
+ letter-spacing:2px;
+ border-top:1px solid #25231f;
 }
-#status{color:#c9a96c;font-size:12px;margin-top:20px}
-@media(max-width:750px){
+.loading{
+ opacity:.7;
+ animation:pulse 1.4s infinite;
+}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:800px){
  .stats{grid-template-columns:repeat(2,1fr)}
- .container{padding:38px 17px}
+ .container{padding:40px 18px 55px}
  header{padding:12px 18px}
- .header-right{gap:10px}
- .back{font-size:10px}
+ .header-right{gap:12px}
+}
+@media(max-width:520px){
+ .back{display:none}
  .logo{font-size:21px}
  .account-btn{padding:10px;font-size:9px}
+ .profile{align-items:flex-start;padding:19px;gap:15px}
+ .avatar{width:70px;height:70px}
+ .profile h2{font-size:19px}
+ .stats{gap:10px}
+ .stat{padding:17px}
+ .stat-number{font-size:25px}
+ .stat-label{font-size:8px}
+ .panel{padding:13px}
+ .item{padding:13px}
+ .section-title{font-size:21px}
 }
-@media(max-width:420px){
- .back{display:none}
+@media(max-width:370px){
  .stats{grid-template-columns:1fr}
- .profile{padding:17px}
- .account-menu{width:220px}
+ .profile{flex-direction:column;align-items:center;text-align:center}
 }
 </style>
 </head>
 
 <body>
+
 <header>
  <a class="logo" href="index.html">ARCHIVIA</a>
 
@@ -170,76 +412,127 @@ footer{
 </header>
 
 <main class="container">
- <div class="eyebrow">YOUR PERSONAL LIBRARY</div>
- <h1>Welcome Back.</h1>
- <p class="subtitle">Your journey through knowledge continues.</p>
+
+ <section class="hero">
+  <div class="eyebrow">YOUR PERSONAL LIBRARY</div>
+  <h1>Welcome Back.</h1>
+  <p class="subtitle">
+   A personal space for your discoveries, knowledge and reading journey.
+  </p>
+ </section>
 
  <section class="profile">
-  <div class="avatar" id="avatar">A</div>
-  <div>
+  <div class="avatar-area">
+   <img class="avatar" id="avatar" alt="Profile Photo">
+   <label for="photo-input" class="photo-btn">CHANGE PHOTO</label>
+   <input type="file" id="photo-input"
+    accept="image/jpeg,image/png,image/webp" hidden>
+   <button class="remove-photo" id="remove-photo">REMOVE PHOTO</button>
+  </div>
+
+  <div class="profile-info">
    <h2 id="user-name">Loading Profile...</h2>
-   <p id="user-email">Please wait</p>
+   <p id="user-email">Please wait...</p>
+   <span class="member-label">ARCHIVIA MEMBER</span>
   </div>
  </section>
 
  <div class="eyebrow">YOUR READING OVERVIEW</div>
- <div class="stats" style="margin-top:18px">
+
+ <div class="stats" style="margin-top:20px">
   <div class="stat">
    <div class="stat-icon">◈</div>
    <div class="stat-number" id="read-count">0</div>
    <div class="stat-label">DOCUMENTARIES READ</div>
   </div>
+
   <div class="stat">
    <div class="stat-icon">◷</div>
    <div class="stat-number" id="reading-time">0 min</div>
-   <div class="stat-label">READING TIME</div>
+   <div class="stat-label">TOTAL READING TIME</div>
   </div>
+
   <div class="stat">
    <div class="stat-icon">◇</div>
    <div class="stat-number" id="bookmark-count">0</div>
    <div class="stat-label">SAVED STORIES</div>
   </div>
+
   <div class="stat">
    <div class="stat-icon">✦</div>
    <div class="stat-number" id="monthly-count">0</div>
-   <div class="stat-label">THIS MONTH</div>
+   <div class="stat-label">READ THIS MONTH</div>
   </div>
  </div>
 
- <h2 class="section-title">Continue Your Journey</h2>
- <div class="panel">
-  <div class="items" id="history-list">
-   <div class="empty"><span>◷</span>Your reading history will appear here.</div>
+ <section>
+  <div class="section-heading">
+   <h2 class="section-title">Continue Your Journey</h2>
+   <span class="section-note">YOUR READING HISTORY</span>
   </div>
- </div>
 
- <h2 class="section-title">Your Bookmarks</h2>
- <div class="panel">
-  <div class="items" id="bookmark-list">
-   <div class="empty"><span>◇</span>Your saved documentaries will appear here.</div>
+  <div class="panel">
+   <div class="items" id="history-list">
+    <div class="empty loading">
+     <span>◷</span>Loading your reading history...
+    </div>
+   </div>
   </div>
- </div>
+ </section>
+
+ <section>
+  <div class="section-heading">
+   <h2 class="section-title">Your Bookmarks</h2>
+   <span class="section-note">YOUR SAVED COLLECTION</span>
+  </div>
+
+  <div class="panel">
+   <div class="items" id="bookmark-list">
+    <div class="empty loading">
+     <span>◇</span>Loading your bookmarks...
+    </div>
+   </div>
+  </div>
+ </section>
 
  <div class="actions">
-  <a href="index.html#documentaries" class="btn primary">EXPLORE DOCUMENTARIES</a>
-  <button class="btn" id="logout">LOG OUT</button>
+  <a href="index.html#documentaries" class="btn primary">
+   EXPLORE DOCUMENTARIES
+  </a>
+  <a href="index.html" class="btn">BACK TO HOME</a>
+  <button class="btn danger" id="logout">LOG OUT</button>
  </div>
 
  <p id="status">Connecting to your personal library...</p>
+
 </main>
 
 <footer>ARCHIVIA · DISCOVER THE UNKNOWN</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged,signOut
+ initializeApp,
+ getApps,
+ getApp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc,collection,getDocs
+ getFirestore,
+ doc,
+ getDoc,
+ getDocs,
+ collection,
+ setDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
  apiKey: "AIzaSyBv-YKUuHuNOiM3AebmMvZjExwv5c2JIHg",
@@ -250,21 +543,50 @@ const firebaseConfig = {
  appId: "1:79420833246:web:7dcb71818bcd35cbbe314f"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length
+ ? getApp()
+ : initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
 
+let currentUser = null;
+
+const defaultAvatar = "data:image/svg+xml;charset=UTF-8," +
+ encodeURIComponent(`
+ <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
+ <rect width="100%" height="100%" fill="#302718"/>
+ <circle cx="128" cy="94" r="45" fill="#d8b875"/>
+ <path d="M38 256c8-62 42-92 90-92s82 30 90 92" fill="#d8b875"/>
+ </svg>
+ `);
+
+function showAvatar(url){
+ $("avatar").src = url || defaultAvatar;
+}
+
 function formatTime(seconds){
- const mins=Math.floor((seconds||0)/60);
- const hours=Math.floor(mins/60);
- return hours ? `${hours}h ${mins%60}m` : `${mins} min`;
+ const mins = Math.floor((seconds || 0) / 60);
+ const hours = Math.floor(mins / 60);
+ return hours
+  ? `${hours}h ${mins % 60}m`
+  : `${mins} min`;
 }
 
 function showEmpty(id,icon,message){
- $(id).innerHTML=`<div class="empty"><span>${icon}</span>${message}</div>`;
+ $(id).innerHTML = "";
+ const box = document.createElement("div");
+ box.className = "empty";
+ const symbol = document.createElement("span");
+ symbol.textContent = icon;
+ const text = document.createTextNode(message);
+ box.append(symbol,text);
+ $(id).appendChild(box);
 }
+
+// ACCOUNT MENU
 
 $("account-toggle").addEventListener("click",()=>{
  $("account-menu").classList.toggle("open");
@@ -276,102 +598,313 @@ document.addEventListener("click",event=>{
  }
 });
 
+// LOGOUT
+
 async function logoutUser(){
  try{
   await signOut(auth);
   location.replace("index.html");
  }catch(error){
   console.error("ARCHIVIA logout:",error);
-  $("status").textContent="Logout failed. Please try again.";
+  $("status").textContent = "Logout failed. Please try again.";
  }
 }
 
 $("logout").addEventListener("click",logoutUser);
 $("menu-logout").addEventListener("click",logoutUser);
 
+// PHOTO COMPRESSION
+
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+
+  image.onload = ()=>{
+   try{
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 256;
+
+    const size = Math.min(image.width,image.height);
+    const sx = (image.width-size)/2;
+    const sy = (image.height-size)/2;
+
+    canvas.getContext("2d").drawImage(
+     image,sx,sy,size,size,0,0,256,256
+    );
+
+    canvas.toBlob(blob=>{
+     URL.revokeObjectURL(url);
+
+     if(!blob){
+      reject(new Error("Could not compress image."));
+      return;
+     }
+
+     if(blob.size > 120*1024){
+      reject(new Error("Image is too large. Choose another photo."));
+      return;
+     }
+
+     const reader = new FileReader();
+     reader.onload = ()=>resolve(reader.result);
+     reader.onerror = ()=>reject(new Error("Could not read image."));
+     reader.readAsDataURL(blob);
+
+    },"image/jpeg",0.72);
+
+   }catch(error){
+    URL.revokeObjectURL(url);
+    reject(error);
+   }
+  };
+
+  image.onerror = ()=>{
+   URL.revokeObjectURL(url);
+   reject(new Error("Could not open this image."));
+  };
+
+  image.src = url;
+ });
+}
+
+// CHANGE PROFILE PHOTO
+
+$("photo-input").addEventListener("change",async()=>{
+ const file = $("photo-input").files?.[0];
+ const user = currentUser;
+
+ if(!file || !user) return;
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  alert("Please select a JPG, PNG or WebP image.");
+  $("photo-input").value = "";
+  return;
+ }
+
+ if(file.size > 5*1024*1024){
+  alert("Please select an image smaller than 5 MB.");
+  $("photo-input").value = "";
+  return;
+ }
+
+ $("status").textContent = "Updating your profile photo...";
+
+ try{
+  const photo = await compressImage(file);
+
+  await setDoc(
+   doc(db,"users",user.uid),
+   {profilePhotoData:photo},
+   {merge:true}
+  );
+
+  if(currentUser?.uid === user.uid){
+   showAvatar(photo);
+   $("status").textContent = "Profile photo updated successfully.";
+  }
+
+ }catch(error){
+  console.error("ARCHIVIA photo:",error);
+  $("status").textContent = error.message || "Photo upload failed.";
+ }finally{
+  $("photo-input").value = "";
+ }
+});
+
+// REMOVE PROFILE PHOTO
+
+$("remove-photo").addEventListener("click",async()=>{
+ const user = currentUser;
+ if(!user) return;
+
+ if(!confirm("Remove your profile photo?")) return;
+
+ $("status").textContent = "Removing profile photo...";
+
+ try{
+  await setDoc(
+   doc(db,"users",user.uid),
+   {profilePhotoData:null},
+   {merge:true}
+  );
+
+  showAvatar(user.photoURL || defaultAvatar);
+  $("status").textContent = "Profile photo removed.";
+
+ }catch(error){
+  console.error(error);
+  $("status").textContent = "Could not remove profile photo.";
+ }
+});
+
+// STORY LINKS
+
+function createStoryLink(id){
+ const link = document.createElement("a");
+ link.href = "story.html?doc=" + encodeURIComponent(id);
+ link.textContent = "OPEN →";
+ return link;
+}
+
+function createItem(title,id,label){
+ const row = document.createElement("div");
+ row.className = "item";
+
+ const name = document.createElement("span");
+ name.className = "item-title";
+ name.textContent = title || id;
+
+ const right = document.createElement("div");
+ right.style.display = "flex";
+ right.style.alignItems = "center";
+ right.style.gap = "15px";
+
+ const small = document.createElement("small");
+ small.textContent = label;
+
+ right.append(small,createStoryLink(id));
+ row.append(name,right);
+
+ return row;
+}
+
+// LOAD DASHBOARD
+
+async function loadDashboard(user){
+
+ currentUser = user;
+
+ const displayName = user.displayName || "ARCHIVIA Member";
+ const email = user.email || "";
+
+ $("user-name").textContent = displayName;
+ $("user-email").textContent = email;
+ $("menu-name").textContent = displayName;
+ $("menu-email").textContent = email;
+
+ showAvatar(user.photoURL || defaultAvatar);
+
+ $("status").textContent = "Loading your personal library...";
+
+ try{
+
+  const userRef = doc(db,"users",user.uid);
+  const userSnap = await getDoc(userRef);
+
+  if(currentUser?.uid !== user.uid) return;
+
+  const profile = userSnap.exists() ? userSnap.data() : {};
+
+  if(typeof profile.profilePhotoData === "string" &&
+     profile.profilePhotoData.startsWith("data:image/")){
+   showAvatar(profile.profilePhotoData);
+  }
+
+  const [historySnap,bookmarkSnap] = await Promise.all([
+   getDocs(collection(db,"users",user.uid,"readingHistory")),
+   getDocs(collection(db,"users",user.uid,"bookmarks"))
+  ]);
+
+  if(currentUser?.uid !== user.uid) return;
+
+  $("read-count").textContent = historySnap.size;
+  $("bookmark-count").textContent = bookmarkSnap.size;
+  $("reading-time").textContent =
+   formatTime(profile.readingTimeSeconds || 0);
+
+  const now = new Date();
+
+  const monthly = historySnap.docs.filter(item=>{
+   const data = item.data();
+   const date = data.lastReadAt?.toDate?.();
+
+   return date &&
+    date.getMonth() === now.getMonth() &&
+    date.getFullYear() === now.getFullYear();
+  }).length;
+
+  $("monthly-count").textContent = monthly;
+
+  // READING HISTORY
+
+  $("history-list").innerHTML = "";
+
+  if(historySnap.empty){
+   showEmpty(
+    "history-list",
+    "◷",
+    "No documentaries read yet. Start exploring!"
+   );
+  }else{
+   const sortedHistory = [...historySnap.docs].sort((a,b)=>{
+    const dateA = a.data().lastReadAt?.toMillis?.() || 0;
+    const dateB = b.data().lastReadAt?.toMillis?.() || 0;
+    return dateB-dateA;
+   });
+
+   sortedHistory.forEach(item=>{
+    const data = item.data();
+    const date = data.lastReadAt?.toDate?.();
+
+    const label = date
+     ? date.toLocaleDateString()
+     : "Recently read";
+
+    $("history-list").appendChild(
+     createItem(data.title,item.id,label)
+    );
+   });
+  }
+
+  // BOOKMARKS
+
+  $("bookmark-list").innerHTML = "";
+
+  if(bookmarkSnap.empty){
+   showEmpty(
+    "bookmark-list",
+    "◇",
+    "Your saved documentaries will appear here."
+   );
+  }else{
+   bookmarkSnap.docs.forEach(item=>{
+    const data = item.data();
+
+    $("bookmark-list").appendChild(
+     createItem(data.title,item.id,"SAVED")
+    );
+   });
+  }
+
+  $("status").textContent =
+   "Your personal library is connected successfully.";
+
+ }catch(error){
+  console.error("ARCHIVIA dashboard:",error);
+
+  $("status").textContent =
+   "Could not load your library. Please refresh and try again.";
+ }
+}
+
+// AUTHENTICATION
+
 onAuthStateChanged(auth,async user=>{
+
  if(!user){
+  currentUser = null;
   location.replace("index.html");
   return;
  }
 
- const displayName=user.displayName||"ARCHIVIA Member";
- const email=user.email||"";
+ await loadDashboard(user);
 
- $("user-name").textContent=displayName;
- $("user-email").textContent=email;
- $("avatar").textContent=displayName.charAt(0).toUpperCase();
- $("menu-name").textContent=displayName;
- $("menu-email").textContent=email;
-
- try{
-  const userRef=doc(db,"users",user.uid);
-  const userSnap=await getDoc(userRef);
-  const profile=userSnap.exists()?userSnap.data():{};
-
-  const historySnap=await getDocs(
-   collection(db,"users",user.uid,"readingHistory")
-  );
-
-  const bookmarkSnap=await getDocs(
-   collection(db,"users",user.uid,"bookmarks")
-  );
-
-  $("read-count").textContent=historySnap.size;
-  $("bookmark-count").textContent=bookmarkSnap.size;
-  $("reading-time").textContent=formatTime(profile.readingTimeSeconds||0);
-
-  const now=new Date();
-  const monthly=historySnap.docs.filter(item=>{
-   const data=item.data();
-   const date=data.lastReadAt?.toDate?.();
-   return date && date.getMonth()===now.getMonth()
-    && date.getFullYear()===now.getFullYear();
-  }).length;
-
-  $("monthly-count").textContent=monthly;
-
-  if(historySnap.empty){
-   showEmpty("history-list","◷","No documentaries read yet. Start exploring!");
-  }else{
-   $("history-list").innerHTML="";
-   historySnap.docs.forEach(item=>{
-    const data=item.data();
-    const row=document.createElement("div");
-    row.className="item";
-    const name=document.createElement("span");
-    name.textContent=data.title||item.id;
-    const label=document.createElement("small");
-    label.textContent="Recently read";
-    row.append(name,label);
-    $("history-list").appendChild(row);
-   });
-  }
-
-  if(bookmarkSnap.empty){
-   showEmpty("bookmark-list","◇","Your bookmarked stories will appear here.");
-  }else{
-   $("bookmark-list").innerHTML="";
-   bookmarkSnap.docs.forEach(item=>{
-    const data=item.data();
-    const row=document.createElement("div");
-    row.className="item";
-    const name=document.createElement("span");
-    name.textContent=data.title||item.id;
-    const label=document.createElement("small");
-    label.textContent="Saved";
-    row.append(name,label);
-    $("bookmark-list").appendChild(row);
-   });
-  }
-
-  $("status").textContent="Your personal library is connected.";
- }catch(error){
-  console.error("ARCHIVIA dashboard:",error);
-  $("status").textContent=
-   "Could not load your library. Please refresh and try again.";
- }
 });
+
+console.log("ARCHIVIA Premium Dashboard initialized.");
+
 </script>
 </body>
 </html>
