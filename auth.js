@@ -28,7 +28,7 @@ import {
 // 1. FIREBASE CONFIGURATION
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBv-YKUuNOiM3AebmMvZjExwv5c2JIHg",
+  apiKey: "AIzaSyBv-YKUuHuNOiM3AebmMvZjExwv5c2JIHg",
   authDomain: "archivia-c4dc6.firebaseapp.com",
   projectId: "archivia-c4dc6",
   storageBucket: "archivia-c4dc6.firebasestorage.app",
