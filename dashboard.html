@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard | ARCHIVIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#08090c;color:#eee9df;
+ font-family:Inter,sans-serif;min-height:100vh
+}
+header{
+ height:78px;padding:0 7%;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid #29251e;
+ background:#0b0c10
+}
+.logo{
+ color:#d8b875;text-decoration:none;
+ font:700 25px Georgia,serif;letter-spacing:4px
+}
+.back{
+ color:#cbb78f;text-decoration:none;font-size:12px
+}
+.container{max-width:1150px;margin:auto;padding:55px 24px}
+.eyebrow{color:#c9a96c;font-size:10px;letter-spacing:3px}
+h1{
+ font:600 clamp(30px,5vw,46px) 'Playfair Display',serif;
+ margin:12px 0
+}
+.subtitle{color:#99958d;font-size:13px;line-height:1.8}
+.profile{
+ display:flex;align-items:center;gap:18px;
+ margin:35px 0;padding:24px;
+ background:linear-gradient(120deg,#17171a,#101115);
+ border:1px solid #393126;border-radius:10px
+}
+.avatar{
+ width:58px;height:58px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#302718;color:#e2c58d;
+ font:25px Georgia,serif
+}
+.profile h2{font:20px 'Playfair Display',serif}
+.profile p{color:#999;font-size:12px;margin-top:7px;overflow-wrap:anywhere}
+.section-title{
+ font:23px 'Playfair Display',serif;margin:38px 0 18px
+}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px
+}
+.stat{
+ background:#14151a;border:1px solid #302b23;
+ border-radius:9px;padding:23px
+}
+.stat-icon{color:#d8b875;font-size:20px}
+.stat-number{
+ font:27px 'Playfair Display',serif;
+ margin:15px 0 7px
+}
+.stat-label{font-size:10px;letter-spacing:1.3px;color:#999}
+.panel{
+ background:#121318;border:1px solid #302b23;
+ border-radius:9px;padding:25px;margin-top:15px
+}
+.empty{
+ text-align:center;padding:30px 10px;color:#89857d;
+ font-size:13px;line-height:2
+}
+.empty span{display:block;font-size:27px;margin-bottom:10px}
+.items{display:grid;gap:12px}
+.item{
+ padding:15px;background:#1a1b20;border-radius:6px;
+ display:flex;justify-content:space-between;gap:12px;
+ font-size:13px
+}
+.item small{color:#999}
+.gold{color:#d8b875}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+ padding:12px 19px;border:1px solid #9b7d4d;
+ background:transparent;color:#dfc18a;
+ text-decoration:none;font-size:11px;
+ letter-spacing:1px;border-radius:4px;cursor:pointer
+}
+.btn.primary{background:#d8b875;color:#111;border:0}
+footer{
+ text-align:center;padding:35px;color:#716d65;
+ font-size:10px;letter-spacing:2px;border-top:1px solid #25231f
+}
+#status{color:#c9a96c;font-size:12px;margin-top:20px}
+@media(max-width:750px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .container{padding:38px 17px}
+ header{padding:0 18px}
+}
+@media(max-width:380px){
+ .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <a class="logo" href="index.html">ARCHIVIA</a>
+ <a class="back" href="index.html">← BACK TO HOME</a>
+</header>
+
+<main class="container">
+ <div class="eyebrow">YOUR PERSONAL LIBRARY</div>
+ <h1>Welcome Back.</h1>
+ <p class="subtitle">Your journey through knowledge continues.</p>
+
+ <section class="profile">
+  <div class="avatar" id="avatar">A</div>
+  <div>
+   <h2 id="user-name">Loading Profile...</h2>
+   <p id="user-email">Please wait</p>
+  </div>
+ </section>
+
+ <div class="eyebrow">YOUR READING OVERVIEW</div>
+ <div class="stats" style="margin-top:18px">
+  <div class="stat">
+   <div class="stat-icon">◈</div>
+   <div class="stat-number" id="read-count">0</div>
+   <div class="stat-label">DOCUMENTARIES READ</div>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">◷</div>
+   <div class="stat-number" id="reading-time">0 min</div>
+   <div class="stat-label">READING TIME</div>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">◇</div>
+   <div class="stat-number" id="bookmark-count">0</div>
+   <div class="stat-label">SAVED STORIES</div>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">✦</div>
+   <div class="stat-number" id="monthly-count">0</div>
+   <div class="stat-label">THIS MONTH</div>
+  </div>
+ </div>
+
+ <h2 class="section-title">Continue Your Journey</h2>
+ <div class="panel">
+  <div class="items" id="history-list">
+   <div class="empty"><span>◷</span>Your reading history will appear here.</div>
+  </div>
+ </div>
+
+ <h2 class="section-title">Your Bookmarks</h2>
+ <div class="panel">
+  <div class="items" id="bookmark-list">
+   <div class="empty"><span>◇</span>Your saved documentaries will appear here.</div>
+  </div>
+ </div>
+
+ <div class="actions">
+  <a href="index.html#documentaries" class="btn primary">EXPLORE DOCUMENTARIES</a>
+  <button class="btn" id="logout">LOG OUT</button>
+ </div>
+
+ <p id="status">Connecting to your personal library...</p>
+</main>
+
+<footer>ARCHIVIA · DISCOVER THE UNKNOWN</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,doc,getDoc,collection,getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBv-YKUuHuNOiM3AebmMvZjExwv5c2JIHg",
+ authDomain: "archivia-c4dc6.firebaseapp.com",
+ projectId: "archivia-c4dc6",
+ storageBucket: "archivia-c4dc6.firebasestorage.app",
+ messagingSenderId: "79420833246",
+ appId: "1:79420833246:web:7dcb71818bcd35cbbe314f"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+function formatTime(seconds){
+ const mins=Math.floor((seconds||0)/60);
+ const hours=Math.floor(mins/60);
+ return hours ? `${hours}h ${mins%60}m` : `${mins} min`;
+}
+
+function showEmpty(id,icon,message){
+ $(id).innerHTML=`<div class="empty"><span>${icon}</span>${message}</div>`;
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("index.html");
+  return;
+ }
+
+ $("user-name").textContent=user.displayName||"ARCHIVIA Member";
+ $("user-email").textContent=user.email||"";
+ $("avatar").textContent=(user.displayName||"A").charAt(0).toUpperCase();
+
+ try{
+  const userRef=doc(db,"users",user.uid);
+  const userSnap=await getDoc(userRef);
+  const profile=userSnap.exists()?userSnap.data():{};
+
+  const historySnap=await getDocs(
+   collection(db,"users",user.uid,"readingHistory")
+  );
+
+  const bookmarkSnap=await getDocs(
+   collection(db,"users",user.uid,"bookmarks")
+  );
+
+  $("read-count").textContent=historySnap.size;
+  $("bookmark-count").textContent=bookmarkSnap.size;
+  $("reading-time").textContent=formatTime(profile.readingTimeSeconds||0);
+
+  const now=new Date();
+  const monthly=historySnap.docs.filter(item=>{
+   const data=item.data();
+   const date=data.lastReadAt?.toDate?.();
+   return date && date.getMonth()===now.getMonth()
+    && date.getFullYear()===now.getFullYear();
+  }).length;
+
+  $("monthly-count").textContent=monthly;
+
+  if(historySnap.empty){
+   showEmpty("history-list","◷","No documentaries read yet. Start exploring!");
+  }else{
+   $("history-list").innerHTML="";
+   historySnap.docs.forEach(item=>{
+    const data=item.data();
+    const row=document.createElement("div");
+    row.className="item";
+    const name=document.createElement("span");
+    name.textContent=data.title||item.id;
+    const label=document.createElement("small");
+    label.textContent="Recently read";
+    row.append(name,label);
+    $("history-list").appendChild(row);
+   });
+  }
+
+  if(bookmarkSnap.empty){
+   showEmpty("bookmark-list","◇","Your bookmarked stories will appear here.");
+  }else{
+   $("bookmark-list").innerHTML="";
+   bookmarkSnap.docs.forEach(item=>{
+    const data=item.data();
+    const row=document.createElement("div");
+    row.className="item";
+    const name=document.createElement("span");
+    name.textContent=data.title||item.id;
+    const label=document.createElement("small");
+    label.textContent="Saved";
+    row.append(name,label);
+    $("bookmark-list").appendChild(row);
+   });
+  }
+
+  $("status").textContent="Your personal library is connected.";
+ }catch(error){
+  console.error("ARCHIVIA dashboard:",error);
+  $("status").textContent=
+   "Could not load your library. Please refresh and try again.";
+ }
+});
+
+$("logout").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+  location.replace("index.html");
+ }catch(error){
+  $("status").textContent="Logout failed. Please try again.";
+ }
+});
+</script>
+</body>
+</html>
