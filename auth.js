@@ -1,13 +1,11 @@
 
-// ========================================
-// ARCHIVIA — FIREBASE AUTHENTICATION
-// PREMIUM ACCOUNT + PROFILE PHOTO SYSTEM
-// ========================================
+// ================================================
+// ARCHIVIA — PREMIUM AUTHENTICATION SYSTEM
+// Firebase Auth + Firestore Profile + Profile Photo
+// ================================================
 
 import {
-  initializeApp,
-  getApps,
-  getApp
+  initializeApp, getApps, getApp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
@@ -24,10 +22,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc
+  getFirestore, doc, getDoc, setDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 // 1. FIREBASE CONFIGURATION
@@ -53,7 +48,7 @@ const googleProvider = new GoogleAuthProvider();
 
 auth.languageCode = "en";
 
-// 3. HEADER ELEMENTS
+// 3. HEADER
 
 const header = document.querySelector("header");
 const logo = header?.querySelector(".logo");
@@ -61,6 +56,12 @@ const nav = header?.querySelector("nav");
 
 if (!header || !logo) {
   console.error("ARCHIVIA: Header or logo not found.");
+}
+
+// Only style the main header when navigation exists.
+// Story-page headers without navigation remain separate.
+if (header && nav) {
+  header.classList.add("archivia-main-header");
 }
 
 // 4. ACCOUNT BUTTON
@@ -77,23 +78,51 @@ if (header) {
   header.appendChild(accountButton);
 }
 
-// 5. STYLES
+// 5. PREMIUM STYLES
 
 const authStyles = document.createElement("style");
 
 authStyles.textContent = `
 
-/* ACCOUNT BUTTON ONLY */
-/* Page headers and navigation are controlled by each page's own CSS. */
+/* MAIN HOMEPAGE HEADER */
+
+.archivia-main-header {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.archivia-main-header > .logo {
+  justify-self: start;
+  min-width: 0;
+}
+
+.archivia-main-header > nav {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  white-space: nowrap;
+}
+
+.archivia-main-header > .archivia-account-button {
+  justify-self: end;
+  margin-left: 0;
+}
+
+/* ACCOUNT BUTTON */
 
 .archivia-account-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-left: auto;
-  position: relative;
-  z-index: 20;
   padding: 12px 19px;
   background: transparent;
   color: #e0c27a;
@@ -104,8 +133,10 @@ authStyles.textContent = `
   font-weight: 700;
   letter-spacing: 1px;
   cursor: pointer;
-  transition: .3s ease;
   white-space: nowrap;
+  transition: .3s ease;
+  position: relative;
+  z-index: 20;
 }
 
 .archivia-account-button:hover {
@@ -124,7 +155,7 @@ authStyles.textContent = `
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(0,0,0,.82);
+  background: rgba(0,0,0,.84);
   backdrop-filter: blur(12px);
 }
 
@@ -147,14 +178,8 @@ authStyles.textContent = `
 }
 
 @keyframes archiviaAuthIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .archivia-auth-close {
@@ -183,7 +208,7 @@ authStyles.textContent = `
   font-family: Georgia,serif;
   font-size: 30px;
   text-align: center;
-  margin-bottom: 9px;
+  margin: 0 0 9px;
 }
 
 .archivia-auth-subtitle {
@@ -191,11 +216,12 @@ authStyles.textContent = `
   text-align: center;
   font-size: 12px;
   line-height: 1.8;
-  margin-bottom: 25px;
+  margin: 0 0 25px;
 }
 
 .archivia-auth-field {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   margin: 13px 0;
   padding: 15px;
@@ -215,6 +241,7 @@ authStyles.textContent = `
 
 .archivia-auth-main,
 .archivia-auth-google {
+  box-sizing: border-box;
   width: 100%;
   padding: 15px;
   margin-top: 14px;
@@ -236,6 +263,13 @@ authStyles.textContent = `
 .archivia-auth-main:hover {
   filter: brightness(1.12);
   transform: translateY(-2px);
+}
+
+.archivia-auth-main:disabled,
+.archivia-auth-google:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
 }
 
 .archivia-auth-google {
@@ -273,6 +307,7 @@ authStyles.textContent = `
   background: rgba(195,161,106,.1);
   font-size: 12px;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .archivia-auth-message.show {
@@ -285,12 +320,13 @@ authStyles.textContent = `
   display: none;
   position: fixed;
   top: 100px;
-  right: 8%;
+  right: 5%;
   z-index: 100000;
   width: 270px;
   max-height: 80vh;
   overflow-y: auto;
   padding: 22px;
+  box-sizing: border-box;
   background: linear-gradient(145deg,#1b1c22,#0a0b0f);
   border: 1px solid rgba(195,161,106,.45);
   border-radius: 9px;
@@ -303,14 +339,8 @@ authStyles.textContent = `
 }
 
 @keyframes archiviaMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* PROFILE PHOTO */
@@ -375,6 +405,7 @@ authStyles.textContent = `
 
 .archivia-profile-dashboard {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   padding: 14px;
   margin-bottom: 11px;
@@ -405,16 +436,43 @@ authStyles.textContent = `
   background: rgba(195,161,106,.12);
 }
 
-/* MOBILE: ONLY AUTH ELEMENTS */
+/* MOBILE */
 
 @media(max-width:850px) {
   .archivia-account-button {
     padding: 10px 12px;
     font-size: 9px;
   }
+
+  .archivia-main-header > nav {
+    gap: 16px;
+  }
 }
 
 @media(max-width:560px) {
+  .archivia-main-header {
+    grid-template-columns: minmax(0,1fr) auto;
+    row-gap: 12px;
+  }
+
+  .archivia-main-header > .logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .archivia-main-header > .archivia-account-button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .archivia-main-header > nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
   .archivia-account-button {
     padding: 9px 11px;
     font-size: 9px;
@@ -435,7 +493,7 @@ authStyles.textContent = `
 
 document.head.appendChild(authStyles);
 
-// 6. LOGIN WINDOW
+// 6. LOGIN MODAL
 
 const modal = document.createElement("div");
 modal.className = "archivia-modal";
@@ -509,7 +567,7 @@ modal.innerHTML = `
 
 document.body.appendChild(modal);
 
-// 7. PROFILE DROPDOWN
+// 7. PROFILE MENU
 
 const profileMenu = document.createElement("div");
 profileMenu.className = "archivia-profile-menu";
@@ -579,7 +637,7 @@ const profilePhotoRemove = document.getElementById("profile-photo-remove");
 
 let currentMode = "login";
 
-// 9. MESSAGE HANDLERS
+// 9. MESSAGE AND ERROR HANDLERS
 
 function showMessage(message) {
   messageBox.textContent = message;
@@ -592,6 +650,8 @@ function clearMessage() {
 }
 
 function friendlyError(error) {
+  const code = error?.code || "";
+
   const errors = {
     "auth/email-already-in-use":
       "This email already has an account. Please sign in.",
@@ -600,30 +660,47 @@ function friendlyError(error) {
     "auth/weak-password":
       "Please choose a stronger password (at least 6 characters).",
     "auth/invalid-credential":
-      "Email or password is incorrect.",
+      "Email or password is incorrect. Please check and try again.",
     "auth/user-not-found":
       "No account was found with this email.",
     "auth/wrong-password":
       "The password is incorrect.",
+    "auth/user-disabled":
+      "This account has been disabled.",
+    "auth/too-many-requests":
+      "Too many attempts. Please wait and try again.",
     "auth/popup-closed-by-user":
       "Google sign-in was closed before completion.",
     "auth/popup-blocked":
       "Your browser blocked the popup. Allow popups and try again.",
     "auth/network-request-failed":
       "Network problem. Check your internet connection.",
-    "auth/too-many-requests":
-      "Too many attempts. Please wait and try again.",
+    "auth/operation-not-allowed":
+      "This sign-in method is not enabled in Firebase.",
+    "auth/invalid-api-key":
+      "Firebase API key is invalid. Check Firebase configuration.",
+    "auth/unauthorized-domain":
+      "This website domain is not authorized in Firebase.",
     "permission-denied":
-      "Permission denied. Please check your Firestore rules.",
+      "Permission denied. Please check Firestore rules.",
     "resource-exhausted":
       "Storage limit reached. Try a smaller photo."
   };
 
-  return errors[error.code] ||
-    "Something went wrong. Please try again.";
+  if (errors[code]) return errors[code];
+
+  if (error?.message) return error.message;
+
+  return "An unexpected error occurred. Please try again.";
 }
 
-// 10. PROFILE PHOTO SYSTEM
+function reportError(label, error) {
+  console.error("ARCHIVIA " + label + ":", error);
+  console.error("Error code:", error?.code || "No Firebase error code");
+  console.error("Error message:", error?.message || "No error message");
+}
+
+// 10. DEFAULT PROFILE PHOTO
 
 const defaultAvatar = "data:image/svg+xml;charset=UTF-8," +
   encodeURIComponent(`
@@ -659,9 +736,11 @@ async function loadProfilePhoto(user) {
       }
     }
   } catch (error) {
-    console.error("ARCHIVIA profile photo load:", error);
+    reportError("PROFILE PHOTO LOAD", error);
   }
 }
+
+// 11. IMAGE COMPRESSION
 
 function compressImage(file) {
   return new Promise((resolve, reject) => {
@@ -677,6 +756,12 @@ function compressImage(file) {
         canvas.height = size;
 
         const context = canvas.getContext("2d");
+
+        if (!context) {
+          URL.revokeObjectURL(imageURL);
+          reject(new Error("Image processing is unavailable."));
+          return;
+        }
 
         const cropSize = Math.min(image.width, image.height);
         const sx = (image.width - cropSize) / 2;
@@ -729,6 +814,8 @@ function compressImage(file) {
   });
 }
 
+// 12. UPLOAD PROFILE PHOTO
+
 profilePhotoInput.addEventListener("change", async () => {
   const file = profilePhotoInput.files?.[0];
   const user = auth.currentUser;
@@ -765,14 +852,16 @@ profilePhotoInput.addEventListener("change", async () => {
     }
 
   } catch (error) {
-    console.error("ARCHIVIA photo upload:", error);
-    alert(error.message || friendlyError(error));
+    reportError("PHOTO UPLOAD", error);
+    alert(friendlyError(error));
   } finally {
     profilePhotoInput.value = "";
     profilePhotoInput.disabled = false;
     profilePhotoRemove.disabled = false;
   }
 });
+
+// 13. REMOVE PROFILE PHOTO
 
 profilePhotoRemove.addEventListener("click", async () => {
   const user = auth.currentUser;
@@ -800,14 +889,14 @@ profilePhotoRemove.addEventListener("click", async () => {
     }
 
   } catch (error) {
-    console.error("ARCHIVIA photo remove:", error);
+    reportError("PHOTO REMOVE", error);
     alert(friendlyError(error));
   } finally {
     profilePhotoRemove.disabled = false;
   }
 });
 
-// 11. OPEN AND CLOSE
+// 14. OPEN AND CLOSE
 
 function openAuth() {
   profileMenu.classList.remove("open");
@@ -855,7 +944,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// 12. LOGIN / SIGNUP VIEW
+// 15. LOGIN / SIGNUP VIEW
 
 function updateAuthView() {
   clearMessage();
@@ -893,7 +982,7 @@ switchButton.addEventListener("click", () => {
   updateAuthView();
 });
 
-// 13. EMAIL SIGNUP AND LOGIN
+// 16. EMAIL SIGNUP AND LOGIN
 
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -959,12 +1048,14 @@ authForm.addEventListener("submit", async event => {
     }
 
   } catch (error) {
-    showMessage(
-      error.message.startsWith("Please ") ||
-      error.message.startsWith("Password")
-        ? error.message
-        : friendlyError(error)
-    );
+    reportError("EMAIL AUTHENTICATION", error);
+
+    if (error.code) {
+      showMessage(friendlyError(error) + " [" + error.code + "]");
+    } else {
+      showMessage(error.message || "Something went wrong.");
+    }
+
   } finally {
     submitButton.disabled = false;
     submitButton.textContent =
@@ -972,7 +1063,7 @@ authForm.addEventListener("submit", async event => {
   }
 });
 
-// 14. GOOGLE LOGIN
+// 17. GOOGLE LOGIN
 
 googleButton.addEventListener("click", async () => {
   clearMessage();
@@ -983,6 +1074,7 @@ googleButton.addEventListener("click", async () => {
     await signInWithPopup(auth, googleProvider);
     closeAuth();
   } catch (error) {
+    reportError("GOOGLE SIGN-IN", error);
     showMessage(friendlyError(error));
   } finally {
     googleButton.disabled = false;
@@ -990,7 +1082,7 @@ googleButton.addEventListener("click", async () => {
   }
 });
 
-// 15. FORGOT PASSWORD
+// 18. FORGOT PASSWORD
 
 forgotButton.addEventListener("click", async () => {
   clearMessage();
@@ -1010,11 +1102,12 @@ forgotButton.addEventListener("click", async () => {
       "Password reset email sent. Check your inbox."
     );
   } catch (error) {
+    reportError("PASSWORD RESET", error);
     showMessage(friendlyError(error));
   }
 });
 
-// 16. LOGOUT
+// 19. LOGOUT
 
 document.getElementById("profile-logout")
   .addEventListener("click", async () => {
@@ -1022,11 +1115,12 @@ document.getElementById("profile-logout")
       closeProfileMenu();
       await signOut(auth);
     } catch (error) {
-      console.error("ARCHIVIA logout:", error);
+      reportError("LOGOUT", error);
+      alert(friendlyError(error));
     }
   });
 
-// 17. CLOSE DROPDOWN OUTSIDE
+// 20. CLOSE DROPDOWN OUTSIDE
 
 document.addEventListener("click", event => {
   if (
@@ -1037,7 +1131,7 @@ document.addEventListener("click", event => {
   }
 });
 
-// 18. AUTHENTICATION STATE
+// 21. AUTHENTICATION STATE
 
 onAuthStateChanged(auth, async user => {
   if (user) {
