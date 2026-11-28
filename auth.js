@@ -1,3 +1,4 @@
+
 // ========================================
 // ARCHIVIA — FIREBASE AUTHENTICATION
 // PREMIUM ACCOUNT + PROFILE PHOTO SYSTEM
@@ -32,7 +33,7 @@ import {
 // 1. FIREBASE CONFIGURATION
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBv-YKUuHuNOiM3AebmMvZjExwv5c2JIHg",
+  apiKey: "AIzaSyBv-YKUuNOiM3AebmMvZjExwv5c2JIHg",
   authDomain: "archivia-c4dc6.firebaseapp.com",
   projectId: "archivia-c4dc6",
   storageBucket: "archivia-c4dc6.firebasestorage.app",
@@ -45,6 +46,7 @@ const firebaseConfig = {
 const app = getApps().length
   ? getApp()
   : initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
@@ -57,8 +59,8 @@ const header = document.querySelector("header");
 const logo = header?.querySelector(".logo");
 const nav = header?.querySelector("nav");
 
-if (!header || !logo || !nav) {
-  console.error("ARCHIVIA: Header elements not found.");
+if (!header || !logo) {
+  console.error("ARCHIVIA: Header or logo not found.");
 }
 
 // 4. ACCOUNT BUTTON
@@ -71,7 +73,9 @@ accountButton.type = "button";
 accountButton.textContent = "♙ LOGIN";
 accountButton.setAttribute("aria-expanded", "false");
 
-if (header) header.appendChild(accountButton);
+if (header) {
+  header.appendChild(accountButton);
+}
 
 // 5. STYLES
 
@@ -79,37 +83,8 @@ const authStyles = document.createElement("style");
 
 authStyles.textContent = `
 
-header {
-  position: sticky;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  isolation: isolate;
-}
-
-header .logo {
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2;
-}
-
-header nav {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  white-space: nowrap;
-  z-index: 2;
-}
-
-header nav a {
-  font-size: 12px;
-  letter-spacing: 1px;
-}
+/* ACCOUNT BUTTON ONLY */
+/* Page headers and navigation are controlled by each page's own CSS. */
 
 .archivia-account-button {
   display: inline-flex;
@@ -118,7 +93,7 @@ header nav a {
   flex-shrink: 0;
   margin-left: auto;
   position: relative;
-  z-index: 3;
+  z-index: 20;
   padding: 12px 19px;
   background: transparent;
   color: #e0c27a;
@@ -172,8 +147,14 @@ header nav a {
 }
 
 @keyframes archiviaAuthIn {
-  from { opacity: 0; transform: translateY(18px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .archivia-auth-close {
@@ -322,8 +303,14 @@ header nav a {
 }
 
 @keyframes archiviaMenuIn {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* PROFILE PHOTO */
@@ -418,56 +405,17 @@ header nav a {
   background: rgba(195,161,106,.12);
 }
 
-/* MOBILE */
+/* MOBILE: ONLY AUTH ELEMENTS */
 
 @media(max-width:850px) {
-  header {
-    padding-left: 4% !important;
-    padding-right: 4% !important;
-  }
-
-  header nav { gap: 17px; }
-  header nav a { font-size: 10px; }
-
   .archivia-account-button {
     padding: 10px 12px;
     font-size: 9px;
   }
-
-  header .logo img {
-    width: 42px;
-    height: 42px;
-  }
-
-  header .logo span {
-    font-size: 18px;
-    margin-left: 7px;
-  }
 }
 
 @media(max-width:560px) {
-  header {
-    height: auto !important;
-    min-height: 75px;
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
-    flex-wrap: wrap;
-    row-gap: 13px;
-  }
-
-  header nav {
-    position: static;
-    order: 3;
-    transform: none;
-    width: 100%;
-    justify-content: center;
-    gap: 28px;
-  }
-
-  header nav a { font-size: 11px; }
-
   .archivia-account-button {
-    margin-left: auto;
     padding: 9px 11px;
     font-size: 9px;
   }
@@ -703,8 +651,10 @@ async function loadProfilePhoto(user) {
     if (snapshot.exists()) {
       const savedPhoto = snapshot.data().profilePhotoData;
 
-      if (typeof savedPhoto === "string" &&
-          savedPhoto.startsWith("data:image/")) {
+      if (
+        typeof savedPhoto === "string" &&
+        savedPhoto.startsWith("data:image/")
+      ) {
         showProfilePhoto(savedPhoto);
       }
     }
@@ -1109,4 +1059,3 @@ onAuthStateChanged(auth, async user => {
 });
 
 console.log("ARCHIVIA Authentication initialized.");
- ok ??
