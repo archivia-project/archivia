@@ -1,6 +1,7 @@
 
 // ========================================
 // ARCHIVIA — FIREBASE AUTHENTICATION
+// PREMIUM HEADER + ACCOUNT MENU
 // ========================================
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -37,44 +38,89 @@ const googleProvider = new GoogleAuthProvider();
 
 auth.languageCode = "en";
 
-// 3. HEADER
+// 3. HEADER ELEMENTS
 
 const header = document.querySelector("header");
+const logo = header?.querySelector(".logo");
+const nav = header?.querySelector("nav");
 
-if (!header) {
-  console.error("ARCHIVIA: Header not found.");
+if (!header || !logo || !nav) {
+  console.error("ARCHIVIA: Header elements not found.");
 }
 
-// 4. ACCOUNT BUTTON
+// 4. CREATE ACCOUNT BUTTON
 
 const accountButton = document.createElement("button");
 
 accountButton.id = "archivia-account-button";
 accountButton.className = "archivia-account-button";
+accountButton.type = "button";
 accountButton.textContent = "♙ LOGIN";
+accountButton.setAttribute("aria-expanded", "false");
 
 if (header) {
   header.appendChild(accountButton);
 }
 
-// 5. AUTHENTICATION DESIGN
+// 5. PREMIUM HEADER + AUTH STYLES
 
 const authStyles = document.createElement("style");
 
 authStyles.textContent = `
 
-.archivia-account-button {
-  padding: 11px 20px;
-  margin-left: auto;
+/* HEADER LAYOUT */
+
+header {
+  position: sticky;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  isolation: isolate;
+}
+
+header .logo {
   flex-shrink: 0;
-  order: 9999;
+  position: relative;
+  z-index: 2;
+}
+
+header nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+header nav a {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ACCOUNT BUTTON */
+
+.archivia-account-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  position: relative;
+  z-index: 3;
+  padding: 12px 19px;
   background: transparent;
   color: #e0c27a;
   border: 1px solid #c3a16a;
   border-radius: 4px;
   font-family: Inter, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 1px;
   cursor: pointer;
   transition: .3s ease;
@@ -82,9 +128,12 @@ authStyles.textContent = `
 }
 
 .archivia-account-button:hover {
-  background: #c3a16a;
+  background: linear-gradient(135deg,#f0d6a2,#c3a16a);
   color: #08090c;
+  box-shadow: 0 5px 20px rgba(195,161,106,.2);
 }
+
+/* AUTH MODAL */
 
 .archivia-modal {
   position: fixed;
@@ -249,30 +298,42 @@ authStyles.textContent = `
   display: block;
 }
 
-/* ACCOUNT DROPDOWN */
+/* PROFILE DROPDOWN */
 
 .archivia-profile-menu {
   display: none;
   position: fixed;
-  top: 85px;
-  right: 7%;
+  top: 100px;
+  right: 8%;
   z-index: 100000;
-  width: 255px;
-  padding: 21px;
-  background: #15161b;
+  width: 270px;
+  padding: 22px;
+  background: linear-gradient(145deg,#1b1c22,#0a0b0f);
   border: 1px solid rgba(195,161,106,.45);
-  border-radius: 8px;
-  box-shadow: 0 15px 40px rgba(0,0,0,.5);
+  border-radius: 9px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.6);
+  animation: archiviaMenuIn .2s ease;
 }
 
 .archivia-profile-menu.open {
   display: block;
 }
 
+@keyframes archiviaMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .archivia-profile-name {
   color: #e0c27a;
   font-family: Georgia,serif;
-  font-size: 18px;
+  font-size: 19px;
   margin-bottom: 8px;
   overflow-wrap: anywhere;
 }
@@ -280,15 +341,22 @@ authStyles.textContent = `
 .archivia-profile-email {
   color: #aaa49a;
   font-size: 11px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
-  margin-bottom: 19px;
+  margin-bottom: 20px;
+}
+
+.archivia-profile-divider {
+  height: 1px;
+  background: rgba(195,161,106,.2);
+  margin-bottom: 16px;
 }
 
 .archivia-profile-dashboard {
   display: block;
   width: 100%;
-  padding: 13px;
-  margin-bottom: 10px;
+  padding: 14px;
+  margin-bottom: 11px;
   text-align: center;
   text-decoration: none;
   color: #08090c;
@@ -305,30 +373,92 @@ authStyles.textContent = `
 
 .archivia-profile-logout {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   color: #e0c27a;
   background: transparent;
   border: 1px solid #8d7046;
   border-radius: 4px;
   cursor: pointer;
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
-@media(max-width:650px) {
+.archivia-profile-logout:hover {
+  background: rgba(195,161,106,.12);
+}
+
+/* MOBILE HEADER */
+
+@media(max-width:850px) {
+  header {
+    padding-left: 4% !important;
+    padding-right: 4% !important;
+  }
+
+  header nav {
+    gap: 17px;
+  }
+
+  header nav a {
+    font-size: 10px;
+  }
+
+  .archivia-account-button {
+    padding: 10px 12px;
+    font-size: 9px;
+  }
+
+  header .logo img {
+    width: 42px;
+    height: 42px;
+  }
+
+  header .logo span {
+    font-size: 18px;
+    margin-left: 7px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:560px) {
+  header {
+    height: auto !important;
+    min-height: 75px;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    flex-wrap: wrap;
+    row-gap: 13px;
+  }
+
+  header nav {
+    position: static;
+    order: 3;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  header nav a {
+    font-size: 11px;
+  }
+
   .archivia-account-button {
     margin-left: auto;
     padding: 9px 11px;
-    font-size: 10px;
+    font-size: 9px;
+  }
+
+  .archivia-profile-menu {
+    top: 115px;
+    right: 5%;
+    width: min(270px,90vw);
   }
 
   .archivia-auth-card {
     padding: 30px 22px;
-  }
-
-  .archivia-profile-menu {
-    right: 5%;
-    top: 75px;
   }
 }
 
@@ -426,6 +556,8 @@ profileMenu.innerHTML = `
 
   <div class="archivia-profile-email" id="profile-email"></div>
 
+  <div class="archivia-profile-divider"></div>
+
   <a href="dashboard.html"
      class="archivia-profile-dashboard">
     MY DASHBOARD
@@ -500,6 +632,7 @@ function friendlyError(error) {
 
 function openAuth() {
   profileMenu.classList.remove("open");
+  accountButton.setAttribute("aria-expanded", "false");
   modal.classList.add("open");
   clearMessage();
 }
@@ -509,9 +642,20 @@ function closeAuth() {
   clearMessage();
 }
 
+function closeProfileMenu() {
+  profileMenu.classList.remove("open");
+  accountButton.setAttribute("aria-expanded", "false");
+}
+
+function toggleProfileMenu() {
+  const isOpen = profileMenu.classList.toggle("open");
+  accountButton.setAttribute("aria-expanded", String(isOpen));
+}
+
 accountButton.addEventListener("click", () => {
   if (auth.currentUser) {
-    profileMenu.classList.toggle("open");
+    closeAuth();
+    toggleProfileMenu();
   } else {
     currentMode = "login";
     updateAuthView();
@@ -528,7 +672,7 @@ modal.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeAuth();
-    profileMenu.classList.remove("open");
+    closeProfileMenu();
   }
 });
 
@@ -696,25 +840,25 @@ forgotButton.addEventListener("click", async () => {
 document.getElementById("profile-logout")
   .addEventListener("click", async () => {
     try {
+      closeProfileMenu();
       await signOut(auth);
-      profileMenu.classList.remove("open");
     } catch (error) {
       console.error("ARCHIVIA logout:", error);
     }
   });
 
-// Close dropdown when clicking outside
+// 16. CLOSE DROPDOWN WHEN CLICKING OUTSIDE
 
 document.addEventListener("click", event => {
   if (
     !profileMenu.contains(event.target) &&
     !accountButton.contains(event.target)
   ) {
-    profileMenu.classList.remove("open");
+    closeProfileMenu();
   }
 });
 
-// 16. AUTHENTICATION STATE
+// 17. AUTHENTICATION STATE
 
 onAuthStateChanged(auth, user => {
   if (user) {
@@ -728,7 +872,7 @@ onAuthStateChanged(auth, user => {
 
   } else {
     accountButton.textContent = "♙ LOGIN";
-    profileMenu.classList.remove("open");
+    closeProfileMenu();
   }
 });
 
