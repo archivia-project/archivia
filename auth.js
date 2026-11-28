@@ -1,3 +1,4 @@
+
 // ========================================
 // ARCHIVIA — FIREBASE AUTHENTICATION
 // ========================================
@@ -36,7 +37,7 @@ const googleProvider = new GoogleAuthProvider();
 
 auth.languageCode = "en";
 
-// 3. CREATE ACCOUNT BUTTON
+// 3. HEADER
 
 const header = document.querySelector("header");
 
@@ -44,31 +45,40 @@ if (!header) {
   console.error("ARCHIVIA: Header not found.");
 }
 
+// 4. ACCOUNT BUTTON
+
 const accountButton = document.createElement("button");
+
 accountButton.id = "archivia-account-button";
 accountButton.className = "archivia-account-button";
-accountButton.textContent = "♙ Login";
+accountButton.textContent = "♙ LOGIN";
 
 if (header) {
   header.appendChild(accountButton);
 }
 
-// 4. AUTHENTICATION DESIGN
+// 5. AUTHENTICATION DESIGN
 
 const authStyles = document.createElement("style");
 
 authStyles.textContent = `
+
 .archivia-account-button {
   padding: 11px 20px;
-  margin-left: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+  order: 9999;
   background: transparent;
   color: #e0c27a;
   border: 1px solid #c3a16a;
   border-radius: 4px;
   font-family: Inter, sans-serif;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
   cursor: pointer;
   transition: .3s ease;
+  white-space: nowrap;
 }
 
 .archivia-account-button:hover {
@@ -107,8 +117,14 @@ authStyles.textContent = `
 }
 
 @keyframes archiviaAuthIn {
-  from { opacity: 0; transform: translateY(18px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .archivia-auth-close {
@@ -233,14 +249,16 @@ authStyles.textContent = `
   display: block;
 }
 
+/* ACCOUNT DROPDOWN */
+
 .archivia-profile-menu {
   display: none;
-  position: absolute;
-  right: 8%;
-  top: 78px;
+  position: fixed;
+  top: 85px;
+  right: 7%;
   z-index: 100000;
-  width: 245px;
-  padding: 20px;
+  width: 255px;
+  padding: 21px;
   background: #15161b;
   border: 1px solid rgba(195,161,106,.45);
   border-radius: 8px;
@@ -263,22 +281,43 @@ authStyles.textContent = `
   color: #aaa49a;
   font-size: 11px;
   overflow-wrap: anywhere;
-  margin-bottom: 18px;
+  margin-bottom: 19px;
+}
+
+.archivia-profile-dashboard {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+  text-decoration: none;
+  color: #08090c;
+  background: linear-gradient(135deg,#f0d6a2,#c3a16a);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.archivia-profile-dashboard:hover {
+  filter: brightness(1.12);
 }
 
 .archivia-profile-logout {
   width: 100%;
-  padding: 11px;
+  padding: 12px;
   color: #e0c27a;
   background: transparent;
   border: 1px solid #8d7046;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
 @media(max-width:650px) {
   .archivia-account-button {
-    margin-left: 8px;
+    margin-left: auto;
     padding: 9px 11px;
     font-size: 10px;
   }
@@ -289,13 +328,15 @@ authStyles.textContent = `
 
   .archivia-profile-menu {
     right: 5%;
+    top: 75px;
   }
 }
+
 `;
 
 document.head.appendChild(authStyles);
 
-// 5. CREATE LOGIN WINDOW
+// 6. CREATE LOGIN WINDOW
 
 const modal = document.createElement("div");
 modal.className = "archivia-modal";
@@ -318,69 +359,54 @@ modal.innerHTML = `
 
     <form id="archivia-auth-form">
 
-      <input
-        class="archivia-auth-field"
-        id="auth-name"
-        type="text"
-        placeholder="Full Name"
-        autocomplete="name"
-        maxlength="80"
-        hidden
-      >
+      <input class="archivia-auth-field"
+        id="auth-name" type="text"
+        placeholder="Full Name" autocomplete="name"
+        maxlength="80" hidden>
 
-      <input
-        class="archivia-auth-field"
-        id="auth-email"
-        type="email"
+      <input class="archivia-auth-field"
+        id="auth-email" type="email"
         placeholder="Email Address"
-        autocomplete="email"
-        required
-      >
+        autocomplete="email" required>
 
-      <input
-        class="archivia-auth-field"
-        id="auth-password"
-        type="password"
+      <input class="archivia-auth-field"
+        id="auth-password" type="password"
         placeholder="Password"
-        autocomplete="current-password"
-        required
-      >
+        autocomplete="current-password" required>
 
-      <input
-        class="archivia-auth-field"
-        id="auth-confirm"
-        type="password"
+      <input class="archivia-auth-field"
+        id="auth-confirm" type="password"
         placeholder="Confirm Password"
-        autocomplete="new-password"
-        hidden
-      >
+        autocomplete="new-password" hidden>
 
       <button class="archivia-auth-link"
-        id="auth-forgot"
-        type="button"
+        id="auth-forgot" type="button"
         style="display:block;margin:8px 0 0 auto;font-size:12px;">
         Forgot Password?
       </button>
 
-      <button class="archivia-auth-main" id="auth-submit"
-        type="submit">
+      <button class="archivia-auth-main"
+        id="auth-submit" type="submit">
         SIGN IN
       </button>
 
     </form>
 
-    <button class="archivia-auth-google" id="auth-google"
-      type="button">
+    <button class="archivia-auth-google"
+      id="auth-google" type="button">
       Continue with Google
     </button>
 
-    <div class="archivia-auth-message" id="auth-message"
-      role="status" aria-live="polite"></div>
+    <div class="archivia-auth-message"
+      id="auth-message" role="status"
+      aria-live="polite"></div>
 
     <div class="archivia-auth-switch">
       <span id="auth-switch-text">New to ARCHIVIA?</span>
-      <button class="archivia-auth-link" id="auth-switch"
-        type="button">Create Account</button>
+      <button class="archivia-auth-link"
+        id="auth-switch" type="button">
+        Create Account
+      </button>
     </div>
 
   </div>
@@ -388,7 +414,7 @@ modal.innerHTML = `
 
 document.body.appendChild(modal);
 
-// 6. PROFILE MENU
+// 7. PROFILE DROPDOWN
 
 const profileMenu = document.createElement("div");
 profileMenu.className = "archivia-profile-menu";
@@ -401,22 +427,18 @@ profileMenu.innerHTML = `
   <div class="archivia-profile-email" id="profile-email"></div>
 
   <a href="dashboard.html"
-     style="display:block;width:100%;padding:12px;margin:0 0 10px;text-align:center;text-decoration:none;color:#08090c;background:linear-gradient(135deg,#f0d6a2,#c3a16a);border-radius:4px;font-size:11px;font-weight:700;letter-spacing:1px;">
-    OPEN DASHBOARD
+     class="archivia-profile-dashboard">
+    MY DASHBOARD
   </a>
 
   <button class="archivia-profile-logout" id="profile-logout">
     LOG OUT
   </button>
 `;
-  </button>
-`;
 
-if (header) {
-  header.appendChild(profileMenu);
-}
+document.body.appendChild(profileMenu);
 
-// 7. ELEMENT REFERENCES
+// 8. ELEMENT REFERENCES
 
 const authForm = document.getElementById("archivia-auth-form");
 const nameInput = document.getElementById("auth-name");
@@ -434,7 +456,7 @@ const closeButton = modal.querySelector(".archivia-auth-close");
 
 let currentMode = "login";
 
-// 8. MESSAGE HANDLER
+// 9. MESSAGE HANDLER
 
 function showMessage(message) {
   messageBox.textContent = message;
@@ -474,7 +496,7 @@ function friendlyError(error) {
     "Something went wrong. Please try again.";
 }
 
-// 9. OPEN AND CLOSE WINDOW
+// 10. OPEN AND CLOSE
 
 function openAuth() {
   profileMenu.classList.remove("open");
@@ -504,10 +526,13 @@ modal.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeAuth();
+  if (event.key === "Escape") {
+    closeAuth();
+    profileMenu.classList.remove("open");
+  }
 });
 
-// 10. LOGIN / SIGNUP VIEW
+// 11. LOGIN / SIGNUP VIEW
 
 function updateAuthView() {
   clearMessage();
@@ -545,7 +570,7 @@ switchButton.addEventListener("click", () => {
   updateAuthView();
 });
 
-// 11. EMAIL SIGNUP AND LOGIN
+// 12. EMAIL SIGNUP AND LOGIN
 
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -583,7 +608,6 @@ authForm.addEventListener("submit", async event => {
       });
 
       await sendEmailVerification(result.user);
-
       await signOut(auth);
 
       authForm.reset();
@@ -625,7 +649,7 @@ authForm.addEventListener("submit", async event => {
   }
 });
 
-// 12. GOOGLE LOGIN
+// 13. GOOGLE LOGIN
 
 googleButton.addEventListener("click", async () => {
   clearMessage();
@@ -643,7 +667,7 @@ googleButton.addEventListener("click", async () => {
   }
 });
 
-// 13. FORGOT PASSWORD
+// 14. FORGOT PASSWORD
 
 forgotButton.addEventListener("click", async () => {
   clearMessage();
@@ -667,7 +691,7 @@ forgotButton.addEventListener("click", async () => {
   }
 });
 
-// 14. PROFILE AND LOGOUT
+// 15. LOGOUT
 
 document.getElementById("profile-logout")
   .addEventListener("click", async () => {
@@ -679,6 +703,8 @@ document.getElementById("profile-logout")
     }
   });
 
+// Close dropdown when clicking outside
+
 document.addEventListener("click", event => {
   if (
     !profileMenu.contains(event.target) &&
@@ -688,11 +714,11 @@ document.addEventListener("click", event => {
   }
 });
 
-// 15. AUTHENTICATION STATE
+// 16. AUTHENTICATION STATE
 
 onAuthStateChanged(auth, user => {
   if (user) {
-    accountButton.textContent = "♙ My Account";
+    accountButton.textContent = "♙ MY ACCOUNT";
 
     document.getElementById("profile-name").textContent =
       user.displayName || "ARCHIVIA Member";
@@ -701,7 +727,7 @@ onAuthStateChanged(auth, user => {
       user.email || "";
 
   } else {
-    accountButton.textContent = "♙ Login";
+    accountButton.textContent = "♙ LOGIN";
     profileMenu.classList.remove("open");
   }
 });
