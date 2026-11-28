@@ -397,9 +397,18 @@ profileMenu.innerHTML = `
   <div class="archivia-profile-name" id="profile-name">
     ARCHIVIA Member
   </div>
+
   <div class="archivia-profile-email" id="profile-email"></div>
+
+  <a href="dashboard.html"
+     style="display:block;width:100%;padding:12px;margin:0 0 10px;text-align:center;text-decoration:none;color:#08090c;background:linear-gradient(135deg,#f0d6a2,#c3a16a);border-radius:4px;font-size:11px;font-weight:700;letter-spacing:1px;">
+    OPEN DASHBOARD
+  </a>
+
   <button class="archivia-profile-logout" id="profile-logout">
     LOG OUT
+  </button>
+`;
   </button>
 `;
 
