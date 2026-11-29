@@ -838,7 +838,7 @@ profileMenu.innerHTML = `
 <button class="archivia-profile-dashboard"
         id="delete-account-button"
         type="button"
-        style="margin-bottom:11px; color:#ff6b6b; border:1px solid rgba(255,107,107,0.35);">
+        style="margin-bottom:11px; color:#ffffff; background:#dc2626; border:1px solid #dc2626;">
   DELETE ACCOUNT
 </button>
 
