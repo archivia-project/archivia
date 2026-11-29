@@ -388,6 +388,21 @@ authStyles.textContent = `
   margin-bottom: 8px;
   overflow-wrap: anywhere;
 }
+.archivia-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: #1877F2;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: middle;
+}
 
 .archivia-profile-email {
   color: #aaa49a;
@@ -1137,9 +1152,17 @@ onAuthStateChanged(auth, async user => {
   if (user) {
     accountButton.textContent = "♙ MY ACCOUNT";
 
-    document.getElementById("profile-name").textContent =
-      user.displayName || "ARCHIVIA Member";
+    const profileName = document.getElementById("profile-name");
+profileName.textContent = user.displayName || "ARCHIVIA Member";
 
+if (user.emailVerified) {
+  const verifiedBadge = document.createElement("span");
+  verifiedBadge.className = "archivia-verified-badge";
+  verifiedBadge.textContent = "✓";
+  verifiedBadge.title = "Email verified";
+  verifiedBadge.setAttribute("aria-label", "Email verified");
+  profileName.appendChild(verifiedBadge);
+}
     document.getElementById("profile-email").textContent =
       user.email || "";
 
