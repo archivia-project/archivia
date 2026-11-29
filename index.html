@@ -1218,7 +1218,34 @@ html[data-theme="light"] .hero::after {
     animation: none;
   }
 }
- 
+
+
+/* ARCHIVIA CINEMATIC HERO ZOOM */
+
+.hero {
+  background-size: 100% 100%, 100% 100%, 110% 110%;
+  animation: archiviaHeroZoom 28s ease-in-out infinite alternate;
+}
+
+html[data-theme="light"] .hero {
+  background-size: 100% 100%, 100% 100%, 110% 110%;
+}
+
+@keyframes archiviaHeroZoom {
+  from {
+    background-size: 100% 100%, 100% 100%, 110% 110%;
+  }
+  to {
+    background-size: 100% 100%, 100% 100%, 120% 120%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+}
+  
 </style>
 </head>
 
