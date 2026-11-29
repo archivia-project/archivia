@@ -581,6 +581,68 @@ modal.innerHTML = `
 `;
 
 document.body.appendChild(modal);
+// ================================================
+// ARCHIVIA — EDIT PROFILE MODAL
+// ================================================
+
+const editProfileModal = document.createElement("div");
+editProfileModal.className = "archivia-modal";
+editProfileModal.id = "edit-profile-modal";
+
+editProfileModal.innerHTML = `
+  <div class="archivia-auth-card">
+
+    <button class="archivia-auth-close"
+      id="edit-profile-close"
+      type="button"
+      aria-label="Close">&times;</button>
+
+    <div class="archivia-auth-logo">ARCHIVIA</div>
+
+    <h2 class="archivia-auth-title">
+      Edit Profile
+    </h2>
+
+    <p class="archivia-auth-subtitle">
+      Update your personal information.
+    </p>
+
+    <form id="edit-profile-form">
+
+      <label style="color:#e0c27a;font-size:12px;">
+        Full Name
+      </label>
+
+      <input
+        class="archivia-auth-field"
+        id="edit-profile-name"
+        type="text"
+        placeholder="Enter your full name"
+        maxlength="80"
+        autocomplete="name"
+        required
+      >
+
+      <button
+        class="archivia-auth-main"
+        id="edit-profile-save"
+        type="submit">
+        SAVE CHANGES
+      </button>
+
+    </form>
+
+    <div
+      class="archivia-auth-message"
+      id="edit-profile-message"
+      role="status"
+      aria-live="polite">
+    </div>
+
+  </div>
+`;
+
+document.body.appendChild(editProfileModal);
 
 // 7. PROFILE MENU
 
@@ -622,6 +684,12 @@ profileMenu.innerHTML = `
      class="archivia-profile-dashboard">
     MY DASHBOARD
   </a>
+  <button class="archivia-profile-dashboard"
+        id="edit-profile-button"
+        type="button"
+        style="margin-bottom:11px;">
+  EDIT PROFILE
+</button>
 
   <button class="archivia-profile-logout" id="profile-logout">
     LOG OUT
@@ -651,6 +719,37 @@ const profilePhotoInput = document.getElementById("profile-photo-input");
 const profilePhotoRemove = document.getElementById("profile-photo-remove");
 
 let currentMode = "login";
+// ================================================
+// EDIT PROFILE — ELEMENT REFERENCES
+// ================================================
+
+const editProfileButton =
+  document.getElementById("edit-profile-button");
+
+const editProfileForm =
+  document.getElementById("edit-profile-form");
+
+const editProfileName =
+  document.getElementById("edit-profile-name");
+
+const editProfileSave =
+  document.getElementById("edit-profile-save");
+
+const editProfileMessage =
+  document.getElementById("edit-profile-message");
+
+const editProfileClose =
+  document.getElementById("edit-profile-close");
+
+function showEditProfileMessage(message) {
+  editProfileMessage.textContent = message;
+  editProfileMessage.classList.add("show");
+}
+
+function clearEditProfileMessage() {
+  editProfileMessage.textContent = "";
+  editProfileMessage.classList.remove("show");
+}
 
 // 9. MESSAGE AND ERROR HANDLERS
 
@@ -1147,6 +1246,122 @@ document.addEventListener("click", event => {
 });
 
 
+// ================================================
+// ARCHIVIA — EDIT PROFILE FUNCTIONALITY
+// ================================================
+
+// Open Edit Profile
+editProfileButton.addEventListener("click", () => {
+  const user = auth.currentUser;
+
+  if (!user) return;
+
+  clearEditProfileMessage();
+
+  editProfileName.value = user.displayName || "";
+  closeProfileMenu();
+
+  editProfileModal.classList.add("open");
+  editProfileName.focus();
+});
+
+// Close Edit Profile
+editProfileClose.addEventListener("click", () => {
+  editProfileModal.classList.remove("open");
+  clearEditProfileMessage();
+});
+
+// Close when clicking outside
+editProfileModal.addEventListener("click", event => {
+  if (event.target === editProfileModal) {
+    editProfileModal.classList.remove("open");
+    clearEditProfileMessage();
+  }
+});
+
+// Save Profile Name
+editProfileForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  clearEditProfileMessage();
+
+  const user = auth.currentUser;
+  const newName = editProfileName.value.trim();
+
+  if (!user) {
+    showEditProfileMessage("Please sign in again.");
+    return;
+  }
+
+  if (!newName) {
+    showEditProfileMessage("Please enter your name.");
+    return;
+  }
+
+  if (newName.length > 80) {
+    showEditProfileMessage("Name must be 80 characters or fewer.");
+    return;
+  }
+
+  if (newName === (user.displayName || "")) {
+    showEditProfileMessage("Your name is already up to date.");
+    return;
+  }
+
+  editProfileSave.disabled = true;
+  editProfileSave.textContent = "SAVING...";
+
+  try {
+    // Update Firebase Authentication profile
+    await updateProfile(user, {
+      displayName: newName
+    });
+
+    // Save name in Firestore
+    await setDoc(
+      doc(db, "users", user.uid),
+      { displayName: newName },
+      { merge: true }
+    );
+
+    // Update visible profile name
+    const profileName = document.getElementById("profile-name");
+    profileName.textContent = newName;
+
+    // Preserve the genuine verification badge
+    if (user.emailVerified === true) {
+      const verifiedBadge = document.createElement("span");
+
+      verifiedBadge.className = "archivia-verified-badge";
+      verifiedBadge.textContent = "✓";
+      verifiedBadge.title = "Email verified";
+      verifiedBadge.setAttribute("aria-label", "Email verified");
+
+      profileName.appendChild(verifiedBadge);
+    }
+
+    showEditProfileMessage("Your profile name was updated successfully!");
+
+    editProfileSave.textContent = "SAVED";
+
+    setTimeout(() => {
+      editProfileModal.classList.remove("open");
+      clearEditProfileMessage();
+      editProfileSave.textContent = "SAVE CHANGES";
+    }, 1200);
+
+  } catch (error) {
+    reportError("EDIT PROFILE", error);
+    showEditProfileMessage(friendlyError(error));
+
+  } finally {
+    editProfileSave.disabled = false;
+
+    if (editProfileSave.textContent === "SAVING...") {
+      editProfileSave.textContent = "SAVE CHANGES";
+    }
+  }
+});
 // 21. AUTHENTICATION STATE
 
 onAuthStateChanged(auth, async user => {
