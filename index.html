@@ -446,12 +446,16 @@ html[data-theme="light"] .hero p {
 /* LIGHT THEME */
 
 html[data-theme="light"] .search {
-  background: rgba(255, 255, 255, 0.95);
+  background: #ffffff;
   color: #29251e;
-  border-color: #d8c9ad;
-  box-shadow: 0 12px 30px rgba(70, 55, 30, 0.07);
+  border: 1.5px solid #b99b6b;
+  box-shadow: 0 8px 28px rgba(80, 60, 25, 0.13);
 }
 
+html[data-theme="light"] .search::placeholder {
+  color: #716653;
+  opacity: 1;
+}
 html[data-theme="light"] .search::placeholder {
   color: #8c8374;
 }
