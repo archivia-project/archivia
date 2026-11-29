@@ -13,19 +13,21 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   GoogleAuthProvider,
-  signInWithPopup,
+signInWithPopup,
+reauthenticateWithPopup,
   sendEmailVerification,
   sendPasswordResetEmail,
   updateProfile,
   reauthenticateWithCredential,
   EmailAuthProvider,
   updatePassword,
-  signOut,
-  onAuthStateChanged
+deleteUser,
+signOut,
+onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
-  getFirestore, doc, getDoc, setDoc
+  getFirestore, doc, getDoc, setDoc, deleteDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 // 1. FIREBASE CONFIGURATION
@@ -722,6 +724,64 @@ changePasswordModal.innerHTML = `
 
 document.body.appendChild(changePasswordModal);
 
+// ================================================
+// ARCHIVIA — DELETE ACCOUNT MODAL
+// ================================================
+
+const deleteAccountModal = document.createElement("div");
+deleteAccountModal.className = "archivia-modal";
+deleteAccountModal.id = "delete-account-modal";
+
+deleteAccountModal.innerHTML = `
+  <div class="archivia-auth-card">
+
+    <button class="archivia-auth-close"
+      id="delete-account-close"
+      type="button"
+      aria-label="Close">&times;</button>
+
+    <div class="archivia-auth-logo">ARCHIVIA</div>
+
+    <h2 class="archivia-auth-title">Delete Account</h2>
+
+    <p class="archivia-auth-subtitle">
+      Are you sure you want to permanently delete your account?
+      This action cannot be undone.
+    </p>
+
+    <form id="delete-account-form">
+
+      <input
+        class="archivia-auth-field"
+        id="delete-account-password"
+        type="password"
+        placeholder="Enter your current password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button
+        class="archivia-auth-main"
+        id="delete-account-confirm"
+        type="submit">
+        DELETE MY ACCOUNT
+      </button>
+
+    </form>
+
+    <div
+      class="archivia-auth-message"
+      id="delete-account-message"
+      role="status"
+      aria-live="polite">
+    </div>
+
+  </div>
+`;
+
+document.body.appendChild(deleteAccountModal);
+
+
 // 7. PROFILE MENU
 
 const profileMenu = document.createElement("div");
@@ -775,6 +835,12 @@ profileMenu.innerHTML = `
         style="margin-bottom:11px;">
   CHANGE PASSWORD
 </button>
+<button class="archivia-profile-dashboard"
+        id="delete-account-button"
+        type="button"
+        style="margin-bottom:11px; color:#ff6b6b; border:1px solid rgba(255,107,107,0.35);">
+  DELETE ACCOUNT
+</button>
 
 <button class="archivia-profile-logout" id="profile-logout">
   LOG OUT
@@ -804,6 +870,39 @@ const profilePhotoInput = document.getElementById("profile-photo-input");
 const profilePhotoRemove = document.getElementById("profile-photo-remove");
 
 let currentMode = "login";
+
+ // ================================================
+// DELETE ACCOUNT — ELEMENT REFERENCES
+// ================================================
+
+const deleteAccountButton =
+  document.getElementById("delete-account-button");
+
+const deleteAccountForm =
+  document.getElementById("delete-account-form");
+
+const deleteAccountPassword =
+  document.getElementById("delete-account-password");
+
+const deleteAccountConfirm =
+  document.getElementById("delete-account-confirm");
+
+const deleteAccountMessage =
+  document.getElementById("delete-account-message");
+
+const deleteAccountClose =
+  document.getElementById("delete-account-close");
+
+function showDeleteAccountMessage(message) {
+  deleteAccountMessage.textContent = message;
+  deleteAccountMessage.classList.add("show");
+}
+
+function clearDeleteAccountMessage() {
+  deleteAccountMessage.textContent = "";
+  deleteAccountMessage.classList.remove("show");
+}
+
 // ================================================
 // CHANGE PASSWORD — ELEMENT REFERENCES
 // ================================================
@@ -1622,6 +1721,152 @@ changePasswordForm.addEventListener("submit", async event => {
     }
   }
 });
+
+// ================================================
+// ARCHIVIA — DELETE ACCOUNT FUNCTIONALITY
+// ================================================
+
+// Open Delete Account Modal
+deleteAccountButton.addEventListener("click", () => {
+  const user = auth.currentUser;
+
+  if (!user) return;
+
+  clearDeleteAccountMessage();
+  deleteAccountForm.reset();
+
+  const hasPasswordProvider = user.providerData.some(
+    provider => provider.providerId === "password"
+  );
+
+  const hasGoogleProvider = user.providerData.some(
+    provider => provider.providerId === "google.com"
+  );
+
+  // Show password field only for password accounts
+  deleteAccountPassword.hidden = !hasPasswordProvider;
+  deleteAccountPassword.required = hasPasswordProvider;
+  deleteAccountPassword.style.display =
+  hasPasswordProvider ? "block" : "none";
+
+  if (!hasPasswordProvider && !hasGoogleProvider) {
+    alert("This sign-in method is not supported for account deletion yet.");
+    return;
+  }
+
+  closeProfileMenu();
+
+  deleteAccountModal.classList.add("open");
+
+  if (hasPasswordProvider) {
+    deleteAccountPassword.focus();
+  }
+});
+
+// Close Delete Account Modal
+deleteAccountClose.addEventListener("click", () => {
+  deleteAccountModal.classList.remove("open");
+  clearDeleteAccountMessage();
+  deleteAccountForm.reset();
+});
+
+// Close when clicking outside
+deleteAccountModal.addEventListener("click", event => {
+  if (event.target === deleteAccountModal) {
+    deleteAccountModal.classList.remove("open");
+    clearDeleteAccountMessage();
+    deleteAccountForm.reset();
+  }
+});
+
+// Confirm and Delete Account
+deleteAccountForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  clearDeleteAccountMessage();
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    showDeleteAccountMessage("Please sign in again.");
+    return;
+  }
+
+  const hasPasswordProvider = user.providerData.some(
+    provider => provider.providerId === "password"
+  );
+
+  const hasGoogleProvider = user.providerData.some(
+    provider => provider.providerId === "google.com"
+  );
+
+  const currentPassword = deleteAccountPassword.value;
+
+  if (hasPasswordProvider && !currentPassword) {
+    showDeleteAccountMessage("Please enter your current password.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "FINAL WARNING: Your ARCHIVIA account will be permanently deleted. This action cannot be undone. Continue?"
+  );
+
+  if (!confirmed) return;
+
+  deleteAccountConfirm.disabled = true;
+  deleteAccountConfirm.textContent = "DELETING...";
+
+  try {
+    // Verify account ownership again
+    if (hasPasswordProvider) {
+      const credential = EmailAuthProvider.credential(
+        user.email,
+        currentPassword
+      );
+
+      await reauthenticateWithCredential(user, credential);
+
+    } else if (hasGoogleProvider) {
+      await reauthenticateWithPopup(user, googleProvider);
+    }
+
+    // Remove the user's Firestore profile document
+    await deleteDoc(doc(db, "users", user.uid));
+
+    // Permanently delete Firebase Authentication account
+    await deleteUser(user);
+
+    deleteAccountModal.classList.remove("open");
+    closeProfileMenu();
+
+    deleteAccountForm.reset();
+
+    alert("Your ARCHIVIA account has been permanently deleted.");
+
+  } catch (error) {
+    reportError("DELETE ACCOUNT", error);
+
+    if (
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/invalid-credential"
+    ) {
+      showDeleteAccountMessage("Your password is incorrect.");
+    } else if (error.code === "auth/popup-closed-by-user") {
+      showDeleteAccountMessage("Google verification was cancelled.");
+    } else if (error.code === "auth/requires-recent-login") {
+      showDeleteAccountMessage(
+        "Please sign in again and retry account deletion."
+      );
+    } else {
+      showDeleteAccountMessage(friendlyError(error));
+    }
+
+  } finally {
+    deleteAccountConfirm.disabled = false;
+    deleteAccountConfirm.textContent = "DELETE MY ACCOUNT";
+  }
+});
+
 // 21. AUTHENTICATION STATE
 
 onAuthStateChanged(auth, async user => {
