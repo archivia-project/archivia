@@ -303,16 +303,22 @@ html[data-theme="light"] .hero p {
 }
 
 
+
 /* =====================================
    ARCHIVIA — PREMIUM ADVANCED SEARCH
 ===================================== */
 
-.search {
+.search-wrapper {
+  position: relative;
   width: 100%;
   max-width: 680px;
-  height: 62px;
-  padding: 0 62px 0 24px;
   margin-bottom: 32px;
+}
+
+.search {
+  width: 100%;
+  height: 62px;
+  padding: 0 58px;
 
   background: rgba(25, 26, 32, 0.88);
   color: #f5ead5;
@@ -342,7 +348,56 @@ html[data-theme="light"] .hero p {
   transform: translateY(-2px);
 }
 
+/* SEARCH ICON */
+
+.search-icon {
+  position: absolute;
+  left: 21px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d8b77e;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* CLEAR BUTTON */
+
+.clear-search {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 32px;
+  height: 32px;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+  background: rgba(216, 183, 126, 0.12);
+  color: #d8b77e;
+
+  font-size: 23px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-search.visible {
+  display: flex;
+}
+
+.clear-search:hover {
+  background: #d8b77e;
+  color: #08090c;
+}
+
 /* LIGHT THEME */
+
 html[data-theme="light"] .search {
   background: rgba(255, 255, 255, 0.95);
   color: #29251e;
@@ -360,14 +415,39 @@ html[data-theme="light"] .search:focus {
   box-shadow: 0 0 0 4px rgba(152, 113, 59, 0.10);
 }
 
+html[data-theme="light"] .search-icon {
+  color: #98713b;
+}
+
+html[data-theme="light"] .clear-search {
+  color: #98713b;
+  background: rgba(152, 113, 59, 0.10);
+}
+
+html[data-theme="light"] .clear-search:hover {
+  background: #98713b;
+  color: #fff;
+}
+
 /* MOBILE */
+
 @media(max-width:650px) {
   .search {
     height: 56px;
     font-size: 13px;
-    padding-left: 17px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .search-icon {
+    left: 16px;
+  }
+
+  .clear-search {
+    right: 10px;
   }
 }
+
 
 .categories {
   display: flex;
@@ -1161,7 +1241,28 @@ buttons.forEach(button => {
   });
 });
 
-search.addEventListener("input", filterCards);
+// ARCHIVIA PREMIUM SEARCH CONTROLS
+
+const clearSearch = document.getElementById("clearSearch");
+
+search.addEventListener("input", () => {
+  filterCards();
+
+  clearSearch.classList.toggle(
+    "visible",
+    search.value.length > 0
+  );
+});
+
+clearSearch.addEventListener("click", () => {
+  search.value = "";
+
+  clearSearch.classList.remove("visible");
+
+  filterCards();
+
+  search.focus();
+});
   // ARCHIVIA PREMIUM SCROLL REVEAL
 
 const revealItems = document.querySelectorAll(
