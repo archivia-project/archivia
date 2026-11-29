@@ -149,6 +149,7 @@ function applyArchiviaTheme(theme) {
   const selectedTheme = theme === "light" ? "light" : "dark";
 
   document.documentElement.setAttribute("data-theme", selectedTheme);
+  themeButton.textContent = selectedTheme.toUpperCase() + " ▾";
   localStorage.setItem("archivia-theme", selectedTheme);
 
   themeMenu.querySelectorAll(".archivia-theme-option").forEach(option => {
