@@ -639,6 +639,164 @@ header.scrolled {
     filter: blur(0);
   }
 } 
+ 
+/* ==================================
+   ARCHIVIA THEME SYSTEM
+================================== */
+
+/* Theme dropdown */
+.archivia-theme {
+  position: relative;
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+}
+
+.archivia-theme-button {
+  padding: 11px 14px;
+  background: rgba(21, 22, 26, 0.9);
+  color: #e0c27a;
+  border: 1px solid rgba(195, 161, 106, 0.35);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.archivia-theme-button:hover {
+  border-color: #d8b77e;
+}
+
+.archivia-theme-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 145px;
+  padding: 6px;
+  background: #17181d;
+  border: 1px solid rgba(195, 161, 106, 0.35);
+  border-radius: 7px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  z-index: 2000;
+}
+
+.archivia-theme-menu.open {
+  display: block;
+}
+
+.archivia-theme-option {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #eee;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.archivia-theme-option:hover,
+.archivia-theme-option.active {
+  background: rgba(195, 161, 106, 0.16);
+  color: #e0c27a;
+}
+
+/* Light theme */
+html[data-theme="light"] body {
+  background: #f5f2eb;
+  color: #24221e;
+}
+
+html[data-theme="light"] header,
+html[data-theme="light"] header.scrolled {
+  background: rgba(248, 246, 240, 0.96);
+  border-bottom-color: rgba(150, 116, 62, 0.3);
+  box-shadow: 0 8px 30px rgba(50, 40, 20, 0.08);
+}
+
+html[data-theme="light"] .logo {
+  color: #28231b;
+}
+
+html[data-theme="light"] nav a {
+  color: #5f5a50;
+}
+
+html[data-theme="light"] nav a:hover {
+  color: #98713b;
+}
+
+html[data-theme="light"] .heading h2,
+html[data-theme="light"] .about h2 {
+  color: #29251e;
+}
+
+html[data-theme="light"] .heading p,
+html[data-theme="light"] .about p {
+  color: #625d53;
+}
+
+html[data-theme="light"] .search {
+  background: #fff;
+  color: #28231b;
+  border-color: #d8c9ad;
+}
+
+html[data-theme="light"] .categories button {
+  background: #fff;
+  color: #62543d;
+  border-color: #d8c9ad;
+}
+
+html[data-theme="light"] .card {
+  background: linear-gradient(145deg, #fff, #eee9df);
+  border-color: #d8c9ad;
+}
+
+html[data-theme="light"] .card-content {
+  background: linear-gradient(180deg, #fff, #f0ece4);
+}
+
+html[data-theme="light"] .card h3 {
+  color: #29251e;
+}
+
+html[data-theme="light"] .card p {
+  color: #625d53;
+}
+
+html[data-theme="light"] .about {
+  background: linear-gradient(145deg, #eee9df, #f8f6f0);
+}
+
+html[data-theme="light"] footer {
+  background: linear-gradient(180deg, #eee9df, #e5dfd3);
+}
+
+html[data-theme="light"] footer p {
+  color: #625d53;
+}
+
+html[data-theme="light"] #page-loader {
+  background: #f5f2eb;
+}
+
+html[data-theme="light"] #page-loader p {
+  color: #98713b;
+}
+
+/* Mobile theme dropdown */
+@media(max-width:650px) {
+  .archivia-theme-button {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+}
+ 
 </style>
 </head>
 
