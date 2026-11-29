@@ -1005,12 +1005,29 @@ html[data-theme="light"] .story-link:hover {
     <p>Discover stories, knowledge and extraordinary discoveries.</p>
   </div>
 
-  <input
-    class="search"
-    id="search"
-    type="text"
-    placeholder="Search documentaries..."
-  >
+  <div class="search-wrapper">
+
+    <span class="search-icon">
+      <svg viewBox="0 0 24 24" width="21" height="21"
+           fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m16 16 4 4"></path>
+      </svg>
+    </span>
+
+    <input
+      class="search"
+      id="search"
+      type="text"
+      placeholder="Search documentaries, topics, keywords..."
+      autocomplete="off"
+    >
+
+    <button type="button" id="clearSearch" class="clear-search"
+            aria-label="Clear search">×</button>
+
+  </div>
 
   <div class="categories">
   <button class="active" data-category="All">All Stories</button>
