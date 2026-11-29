@@ -1109,6 +1109,116 @@ html[data-theme="light"] .search::placeholder {
     font-size: clamp(34px, 9vw, 54px);
   }
 } 
+ 
+/* =====================================
+   ARCHIVIA CINEMATIC LIVE WALLPAPER
+===================================== */
+
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Ambient moving light */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 25% 35%,
+      rgba(196, 151, 75, 0.20),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 75% 65%,
+      rgba(112, 91, 150, 0.12),
+      transparent 35%
+    );
+
+  animation: archiviaAmbient 18s ease-in-out infinite alternate;
+}
+
+/* Floating subtle particles */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle, rgba(240, 210, 145, 0.65) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1px, transparent 2px);
+
+  background-size: 130px 130px, 190px 190px;
+  background-position: 0 0, 60px 80px;
+  opacity: 0.22;
+
+  animation: archiviaParticles 35s linear infinite;
+}
+
+/* Keep content above animation */
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes archiviaAmbient {
+  0% {
+    transform: translate(-3%, -2%) scale(1);
+  }
+  50% {
+    transform: translate(2%, 3%) scale(1.08);
+  }
+  100% {
+    transform: translate(-1%, 1%) scale(1.03);
+  }
+}
+
+@keyframes archiviaParticles {
+  from {
+    background-position: 0 0, 60px 80px;
+  }
+  to {
+    background-position: 130px 260px, -130px 300px;
+  }
+}
+
+/* LIGHT MODE */
+html[data-theme="light"] .hero::before {
+  background:
+    radial-gradient(
+      circle at 25% 35%,
+      rgba(202, 163, 100, 0.24),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 75% 65%,
+      rgba(220, 205, 170, 0.30),
+      transparent 38%
+    );
+}
+
+html[data-theme="light"] .hero::after {
+  background-image:
+    radial-gradient(circle, rgba(155, 112, 48, 0.38) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 1px, transparent 2px);
+
+  opacity: 0.30;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+}
+ 
 </style>
 </head>
 
