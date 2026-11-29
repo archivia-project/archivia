@@ -422,86 +422,156 @@ authStyles.textContent = `
   background: rgba(195,161,106,.2);
   margin-bottom: 16px;
 }
-/* ARCHIVIA MEMBERSHIP CARD */
+
+/* ARCHIVIA MEMBERSHIP LEVEL & JOURNEY */
+
+.archivia-membership-card,
+.archivia-journey-slot {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--tier-border);
+  border-radius: 9px;
+  background: var(--tier-bg);
+  color: var(--tier-color);
+  box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
 
 .archivia-membership-card {
-  position: relative;
-  overflow: hidden;
-  margin: 5px 0 20px;
-  padding: 23px 15px;
-  text-align: center;
-  border: 1px solid rgba(199,163,91,.55);
-  border-radius: 12px;
-  background:
-    radial-gradient(ellipse at top, rgba(160,119,48,.18), transparent 70%),
-    linear-gradient(145deg,#1b1913,#090909 65%,#17130c);
-  box-shadow:
-    0 8px 25px rgba(0,0,0,.35),
-    inset 0 0 22px rgba(190,148,68,.06);
+  padding: 13px 15px;
+  margin: 12px 0 9px;
+  text-align: left;
 }
 
 .archivia-membership-label {
-  color: #c9a96b;
   font-size: 9px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 16px;
+  margin-bottom: 7px;
+  color: var(--tier-color);
 }
 
 .archivia-membership-level {
-  color: #e8c77e;
   font-family: Georgia,serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
+  letter-spacing: 2px;
+  color: var(--tier-color);
+}
+
+.archivia-membership-status {
+  font-size: 10px;
+  margin-top: 5px;
+  color: var(--tier-muted);
+}
+
+.archivia-journey-slot {
+  margin: 0 0 17px;
+  overflow: hidden;
+}
+
+.archivia-journey-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border: 0;
+  background: transparent;
+  color: var(--tier-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.archivia-journey-panel {
+  padding: 0 15px 16px;
+  text-align: center;
+}
+
+.archivia-journey-panel[hidden] {
+  display: none;
+}
+
+.archivia-journey-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--tier-color);
+  margin-bottom: 10px;
 }
 
 .archivia-membership-duration {
-  color: #f4e4bf;
   font-family: Georgia,serif;
-  font-size: 34px;
+  font-size: 27px;
   font-weight: bold;
-  letter-spacing: 1px;
-  line-height: 1.2;
+  color: var(--tier-color);
 }
 
 .archivia-membership-caption {
-  color: #c4a66d;
   font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  margin-top: 6px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+  color: var(--tier-muted);
 }
 
 .archivia-membership-line {
   width: 65%;
   height: 1px;
-  margin: 18px auto;
-  background: linear-gradient(
-    90deg,transparent,#a88950,transparent
-  );
+  margin: 13px auto;
+  background: var(--tier-border);
 }
 
 .archivia-membership-date {
-  color: #a99b7d;
   font-size: 9px;
   letter-spacing: 2px;
-  margin-bottom: 7px;
+  margin-bottom: 6px;
+  color: var(--tier-muted);
 }
 
 .archivia-membership-since {
-  color: #e6d4ad;
   font-family: Georgia,serif;
   font-size: 12px;
   letter-spacing: 1px;
+  color: var(--tier-color);
 }
 
 .archivia-membership-footer {
-  color: #84765e;
   font-size: 8px;
-  letter-spacing: 1.2px;
-  margin-top: 18px;
+  letter-spacing: 1px;
+  margin-top: 13px;
+  color: var(--tier-muted);
+}
+
+/* MEMBERSHIP COLOUR THEMES */
+
+.archivia-tier-member {
+  --tier-color: #c7c7c7;
+  --tier-muted: #999999;
+  --tier-border: rgba(199,199,199,.35);
+  --tier-bg: linear-gradient(135deg,#242424,#111111);
+}
+
+.archivia-tier-elite {
+  --tier-color: #65baff;
+  --tier-muted: #9bcfff;
+  --tier-border: rgba(101,186,255,.4);
+  --tier-bg: linear-gradient(135deg,#152b43,#0b111c);
+}
+
+.archivia-tier-premium {
+  --tier-color: #c99aff;
+  --tier-muted: #d8baff;
+  --tier-border: rgba(201,154,255,.4);
+  --tier-bg: linear-gradient(135deg,#291d3b,#110d1b);
+}
+
+.archivia-tier-vip {
+  --tier-color: #f3cc68;
+  --tier-muted: #d9bd7c;
+  --tier-border: rgba(243,204,104,.55);
+  --tier-bg: linear-gradient(135deg,#302410,#100d07);
 }
 
 .archivia-profile-dashboard {
@@ -896,12 +966,15 @@ profileMenu.innerHTML = `
   </div>
 
   <div class="archivia-profile-email" id="profile-email"></div>
-  <!-- ARCHIVIA MEMBERSHIP CARD -->
 
-<div class="archivia-membership-card">
+<!-- ARCHIVIA MEMBERSHIP LEVEL -->
+
+<div class="archivia-membership-card archivia-tier-member"
+     id="archivia-membership-card">
 
   <div class="archivia-membership-label">
-    ✦ YOUR ARCHIVIA JOURNEY ✦
+    <span id="archivia-membership-symbol">♙</span>
+    MEMBERSHIP LEVEL
   </div>
 
   <div class="archivia-membership-level"
@@ -909,31 +982,67 @@ profileMenu.innerHTML = `
     MEMBER
   </div>
 
-  <div class="archivia-membership-duration"
-       id="archivia-membership-duration">
-    0 DAYS
-  </div>
-
-  <div class="archivia-membership-caption">
-    WITH ARCHIVIA
-  </div>
-
-  <div class="archivia-membership-line"></div>
-
-  <div class="archivia-membership-date">
-    MEMBER SINCE
-  </div>
-
-  <div class="archivia-membership-since"
-       id="archivia-membership-since">
-    LOADING...
-  </div>
-
-  <div class="archivia-membership-footer">
-    KNOWLEDGE • HISTORY • DISCOVERY
+  <div class="archivia-membership-status">
+    Your current ARCHIVIA status
   </div>
 
 </div>
+
+<!-- MY ARCHIVIA JOURNEY -->
+
+<div class="archivia-journey-slot archivia-tier-member"
+     id="archivia-journey-slot">
+
+  <button class="archivia-journey-toggle"
+          id="archivia-journey-toggle"
+          type="button"
+          aria-expanded="false">
+
+    <span>
+      <span id="archivia-journey-symbol">♙</span>
+      MY ARCHIVIA JOURNEY
+    </span>
+
+    <span id="archivia-journey-arrow">⌄</span>
+
+  </button>
+
+  <div class="archivia-journey-panel"
+       id="archivia-journey-panel"
+       hidden>
+
+    <div class="archivia-journey-title">
+      ✦ YOUR ARCHIVIA JOURNEY ✦
+    </div>
+
+    <div class="archivia-membership-duration"
+         id="archivia-membership-duration">
+      0 DAYS
+    </div>
+
+    <div class="archivia-membership-caption">
+      WITH ARCHIVIA
+    </div>
+
+    <div class="archivia-membership-line"></div>
+
+    <div class="archivia-membership-date">
+      MEMBER SINCE
+    </div>
+
+    <div class="archivia-membership-since"
+         id="archivia-membership-since">
+      LOADING...
+    </div>
+
+    <div class="archivia-membership-footer">
+      KNOWLEDGE • HISTORY • DISCOVERY
+    </div>
+
+  </div>
+
+</div>
+
 
   <div class="archivia-profile-divider"></div>
 
@@ -967,6 +1076,21 @@ profileMenu.innerHTML = `
 `;
 
 document.body.appendChild(profileMenu);
+// MY ARCHIVIA JOURNEY — EXPAND / COLLAPSE
+
+const journeyToggle = document.getElementById("archivia-journey-toggle");
+const journeyPanel = document.getElementById("archivia-journey-panel");
+const journeyArrow = document.getElementById("archivia-journey-arrow");
+
+if (journeyToggle && journeyPanel && journeyArrow) {
+  journeyToggle.addEventListener("click", () => {
+    const isOpen = !journeyPanel.hidden;
+
+    journeyPanel.hidden = isOpen;
+    journeyToggle.setAttribute("aria-expanded", String(!isOpen));
+    journeyArrow.textContent = isOpen ? "⌄" : "⌃";
+  });
+}
 
 // 8. ELEMENT REFERENCES
 
@@ -1987,18 +2111,68 @@ deleteAccountForm.addEventListener("submit", async event => {
 });
 
 
+
 function updateMembershipCard(user) {
   const levelElement = document.getElementById("archivia-membership-level");
   const durationElement = document.getElementById("archivia-membership-duration");
   const sinceElement = document.getElementById("archivia-membership-since");
+
+  const card = document.getElementById("archivia-membership-card");
+  const journey = document.getElementById("archivia-journey-slot");
+
+  const levelSymbol = document.getElementById("archivia-membership-symbol");
+  const journeySymbol = document.getElementById("archivia-journey-symbol");
 
   if (!levelElement || !durationElement || !sinceElement) return;
 
   const creationTime = user?.metadata?.creationTime;
   const created = creationTime ? new Date(creationTime) : null;
 
+  const tiers = {
+    member: {
+      name: "MEMBER",
+      className: "archivia-tier-member",
+      symbol: "♙"
+    },
+    elite: {
+      name: "ELITE MEMBER",
+      className: "archivia-tier-elite",
+      symbol: "✧"
+    },
+    premium: {
+      name: "PREMIUM MEMBER",
+      className: "archivia-tier-premium",
+      symbol: "✦"
+    },
+    vip: {
+      name: "VIP MEMBER",
+      className: "archivia-tier-vip",
+      symbol: "♛"
+    }
+  };
+
+  function applyTier(tier) {
+    [card, journey].forEach(element => {
+      if (!element) return;
+
+      element.classList.remove(
+        "archivia-tier-member",
+        "archivia-tier-elite",
+        "archivia-tier-premium",
+        "archivia-tier-vip"
+      );
+
+      element.classList.add(tier.className);
+    });
+
+    if (levelSymbol) levelSymbol.textContent = tier.symbol;
+    if (journeySymbol) journeySymbol.textContent = tier.symbol;
+
+    levelElement.textContent = tier.name;
+  }
+
   if (!created || Number.isNaN(created.getTime())) {
-    levelElement.textContent = "MEMBER";
+    applyTier(tiers.member);
     durationElement.textContent = "DATE UNAVAILABLE";
     sinceElement.textContent = "UNKNOWN";
     return;
@@ -2022,20 +2196,34 @@ function updateMembershipCard(user) {
 
   const totalMonths = years * 12 + months;
 
+  let tier;
+
   if (years >= 1) {
-    levelElement.textContent = "VIP MEMBER";
-    durationElement.textContent = `${years} ${years === 1 ? "YEAR" : "YEARS"}`;
+    tier = tiers.vip;
+    durationElement.textContent =
+      `${years} ${years === 1 ? "YEAR" : "YEARS"}`;
+
   } else if (totalMonths >= 6) {
-    levelElement.textContent = "PREMIUM MEMBER";
+    tier = tiers.premium;
     durationElement.textContent = `${totalMonths} MONTHS`;
+
   } else if (totalMonths >= 1) {
-    levelElement.textContent = "ELITE MEMBER";
+    tier = tiers.elite;
     durationElement.textContent = `${totalMonths} MONTHS`;
+
   } else {
-    levelElement.textContent = "MEMBER";
-    const elapsedDays = Math.max(0, Math.floor((now - created) / 86400000));
-    durationElement.textContent = `${elapsedDays} ${elapsedDays === 1 ? "DAY" : "DAYS"}`;
+    tier = tiers.member;
+
+    const elapsedDays = Math.max(
+      0,
+      Math.floor((now - created) / 86400000)
+    );
+
+    durationElement.textContent =
+      `${elapsedDays} ${elapsedDays === 1 ? "DAY" : "DAYS"}`;
   }
+
+  applyTier(tier);
 
   sinceElement.textContent = created.toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -2043,6 +2231,7 @@ function updateMembershipCard(user) {
     year: "numeric"
   }).toUpperCase();
 }
+
 
 // 21. AUTHENTICATION STATE
 
