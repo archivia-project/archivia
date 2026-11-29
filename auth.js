@@ -1146,33 +1146,67 @@ document.addEventListener("click", event => {
   }
 });
 
+
 // 21. AUTHENTICATION STATE
 
 onAuthStateChanged(auth, async user => {
+  const profileName = document.getElementById("profile-name");
+
+  // Always clear previous profile data and badge
+  profileName.textContent = "";
+
   if (user) {
     accountButton.textContent = "♙ MY ACCOUNT";
 
-    const profileName = document.getElementById("profile-name");
-profileName.textContent = user.displayName || "ARCHIVIA Member";
+    try {
+      // Refresh Firebase user verification status
+      await user.reload();
 
-if (user.emailVerified) {
-  const verifiedBadge = document.createElement("span");
-  verifiedBadge.className = "archivia-verified-badge";
-  verifiedBadge.textContent = "✓";
-  verifiedBadge.title = "Email verified";
-  verifiedBadge.setAttribute("aria-label", "Email verified");
-  profileName.appendChild(verifiedBadge);
-}
-    document.getElementById("profile-email").textContent =
-      user.email || "";
+      // Get latest authenticated user
+      const currentUser = auth.currentUser;
 
-    await loadProfilePhoto(user);
+      if (!currentUser || currentUser.uid !== user.uid) return;
+
+      profileName.textContent =
+        currentUser.displayName || "ARCHIVIA Member";
+
+      // Show badge only after genuine email verification
+      if (currentUser.emailVerified === true) {
+        const verifiedBadge = document.createElement("span");
+
+        verifiedBadge.className = "archivia-verified-badge";
+        verifiedBadge.textContent = "✓";
+        verifiedBadge.title = "Email verified";
+        verifiedBadge.setAttribute("aria-label", "Email verified");
+
+        profileName.appendChild(verifiedBadge);
+      }
+
+      document.getElementById("profile-email").textContent =
+        currentUser.email || "";
+
+      await loadProfilePhoto(currentUser);
+
+    } catch (error) {
+      reportError("VERIFICATION STATUS", error);
+
+      profileName.textContent =
+        user.displayName || "ARCHIVIA Member";
+
+      document.getElementById("profile-email").textContent =
+        user.email || "";
+    }
 
   } else {
     accountButton.textContent = "♙ LOGIN";
     closeProfileMenu();
+
+    profileName.textContent = "ARCHIVIA Member";
+    document.getElementById("profile-email").textContent = "";
+
     showProfilePhoto(defaultAvatar);
   }
 });
 
 console.log("ARCHIVIA Authentication initialized.");
+
