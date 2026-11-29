@@ -17,6 +17,9 @@ import {
   sendEmailVerification,
   sendPasswordResetEmail,
   updateProfile,
+  reauthenticateWithCredential,
+  EmailAuthProvider,
+  updatePassword,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -643,6 +646,81 @@ editProfileModal.innerHTML = `
 `;
 
 document.body.appendChild(editProfileModal);
+// ================================================
+// ARCHIVIA — CHANGE PASSWORD MODAL
+// ================================================
+
+const changePasswordModal = document.createElement("div");
+changePasswordModal.className = "archivia-modal";
+changePasswordModal.id = "change-password-modal";
+
+changePasswordModal.innerHTML = `
+  <div class="archivia-auth-card">
+
+    <button class="archivia-auth-close"
+      id="change-password-close"
+      type="button"
+      aria-label="Close">&times;</button>
+
+    <div class="archivia-auth-logo">ARCHIVIA</div>
+
+    <h2 class="archivia-auth-title">Change Password</h2>
+
+    <p class="archivia-auth-subtitle">
+      Update your account password.
+    </p>
+
+    <form id="change-password-form">
+
+      <input
+        class="archivia-auth-field"
+        id="current-password"
+        type="password"
+        placeholder="Current Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <input
+        class="archivia-auth-field"
+        id="new-password"
+        type="password"
+        placeholder="New Password"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      >
+
+      <input
+        class="archivia-auth-field"
+        id="confirm-new-password"
+        type="password"
+        placeholder="Confirm New Password"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      >
+
+      <button
+        class="archivia-auth-main"
+        id="change-password-save"
+        type="submit">
+        UPDATE PASSWORD
+      </button>
+
+    </form>
+
+    <div
+      class="archivia-auth-message"
+      id="change-password-message"
+      role="status"
+      aria-live="polite">
+    </div>
+
+  </div>
+`;
+
+document.body.appendChild(changePasswordModal);
 
 // 7. PROFILE MENU
 
@@ -691,9 +769,16 @@ profileMenu.innerHTML = `
   EDIT PROFILE
 </button>
 
-  <button class="archivia-profile-logout" id="profile-logout">
-    LOG OUT
-  </button>
+<button class="archivia-profile-dashboard"
+        id="change-password-button"
+        type="button"
+        style="margin-bottom:11px;">
+  CHANGE PASSWORD
+</button>
+
+<button class="archivia-profile-logout" id="profile-logout">
+  LOG OUT
+</button>
 `;
 
 document.body.appendChild(profileMenu);
@@ -719,6 +804,43 @@ const profilePhotoInput = document.getElementById("profile-photo-input");
 const profilePhotoRemove = document.getElementById("profile-photo-remove");
 
 let currentMode = "login";
+// ================================================
+// CHANGE PASSWORD — ELEMENT REFERENCES
+// ================================================
+
+const changePasswordButton =
+  document.getElementById("change-password-button");
+
+const changePasswordForm =
+  document.getElementById("change-password-form");
+
+const currentPasswordInput =
+  document.getElementById("current-password");
+
+const newPasswordInput =
+  document.getElementById("new-password");
+
+const confirmNewPasswordInput =
+  document.getElementById("confirm-new-password");
+
+const changePasswordSave =
+  document.getElementById("change-password-save");
+
+const changePasswordMessage =
+  document.getElementById("change-password-message");
+
+const changePasswordClose =
+  document.getElementById("change-password-close");
+
+function showChangePasswordMessage(message) {
+  changePasswordMessage.textContent = message;
+  changePasswordMessage.classList.add("show");
+}
+
+function clearChangePasswordMessage() {
+  changePasswordMessage.textContent = "";
+  changePasswordMessage.classList.remove("show");
+}
 // ================================================
 // EDIT PROFILE — ELEMENT REFERENCES
 // ================================================
@@ -1359,6 +1481,144 @@ editProfileForm.addEventListener("submit", async event => {
 
     if (editProfileSave.textContent === "SAVING...") {
       editProfileSave.textContent = "SAVE CHANGES";
+    }
+  }
+});
+// ================================================
+// ARCHIVIA — CHANGE PASSWORD FUNCTIONALITY
+// ================================================
+
+// Open Change Password
+changePasswordButton.addEventListener("click", () => {
+  const user = auth.currentUser;
+
+  if (!user) return;
+
+  const hasPasswordProvider = user.providerData.some(
+    provider => provider.providerId === "password"
+  );
+
+  if (!hasPasswordProvider) {
+    alert("Your account uses Google Sign-In. Please manage your password through your Google Account.");
+    return;
+  }
+
+  clearChangePasswordMessage();
+  changePasswordForm.reset();
+
+  closeProfileMenu();
+
+  changePasswordModal.classList.add("open");
+  currentPasswordInput.focus();
+});
+
+// Close Change Password
+changePasswordClose.addEventListener("click", () => {
+  changePasswordModal.classList.remove("open");
+  clearChangePasswordMessage();
+  changePasswordForm.reset();
+});
+
+// Close when clicking outside
+changePasswordModal.addEventListener("click", event => {
+  if (event.target === changePasswordModal) {
+    changePasswordModal.classList.remove("open");
+    clearChangePasswordMessage();
+    changePasswordForm.reset();
+  }
+});
+
+// Save New Password
+changePasswordForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  clearChangePasswordMessage();
+
+  const user = auth.currentUser;
+  const currentPassword = currentPasswordInput.value;
+  const newPassword = newPasswordInput.value;
+  const confirmPassword = confirmNewPasswordInput.value;
+
+  if (!user) {
+    showChangePasswordMessage("Please sign in again.");
+    return;
+  }
+
+  if (newPassword.length < 8) {
+    showChangePasswordMessage(
+      "New password must contain at least 8 characters."
+    );
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    showChangePasswordMessage(
+      "New passwords do not match."
+    );
+    return;
+  }
+
+  if (currentPassword === newPassword) {
+    showChangePasswordMessage(
+      "Your new password must be different from your current password."
+    );
+    return;
+  }
+
+  changePasswordSave.disabled = true;
+  changePasswordSave.textContent = "UPDATING...";
+
+  try {
+    // Verify current password
+    const credential = EmailAuthProvider.credential(
+      user.email,
+      currentPassword
+    );
+
+    await reauthenticateWithCredential(user, credential);
+
+    // Update password in Firebase Authentication
+    await updatePassword(user, newPassword);
+
+    changePasswordForm.reset();
+
+    showChangePasswordMessage(
+      "Your password was changed successfully!"
+    );
+
+    changePasswordSave.textContent = "UPDATED";
+
+    setTimeout(() => {
+      changePasswordModal.classList.remove("open");
+      clearChangePasswordMessage();
+      changePasswordSave.textContent = "UPDATE PASSWORD";
+    }, 1500);
+
+  } catch (error) {
+    reportError("CHANGE PASSWORD", error);
+
+    if (error.code === "auth/wrong-password" ||
+        error.code === "auth/invalid-credential") {
+      showChangePasswordMessage(
+        "Your current password is incorrect."
+      );
+    } else if (error.code === "auth/weak-password") {
+      showChangePasswordMessage(
+        "Please choose a stronger password."
+      );
+    } else if (error.code === "auth/requires-recent-login") {
+      showChangePasswordMessage(
+        "Please sign out and sign in again, then try changing your password."
+      );
+    } else {
+      showChangePasswordMessage(friendlyError(error));
+    }
+
+  } finally {
+    changePasswordSave.disabled = false;
+
+    if (changePasswordSave.textContent === "UPDATING...") {
+      changePasswordSave.textContent = "UPDATE PASSWORD";
     }
   }
 });
