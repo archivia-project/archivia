@@ -422,6 +422,87 @@ authStyles.textContent = `
   background: rgba(195,161,106,.2);
   margin-bottom: 16px;
 }
+/* ARCHIVIA MEMBERSHIP CARD */
+
+.archivia-membership-card {
+  position: relative;
+  overflow: hidden;
+  margin: 5px 0 20px;
+  padding: 23px 15px;
+  text-align: center;
+  border: 1px solid rgba(199,163,91,.55);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at top, rgba(160,119,48,.18), transparent 70%),
+    linear-gradient(145deg,#1b1913,#090909 65%,#17130c);
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.35),
+    inset 0 0 22px rgba(190,148,68,.06);
+}
+
+.archivia-membership-label {
+  color: #c9a96b;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.archivia-membership-level {
+  color: #e8c77e;
+  font-family: Georgia,serif;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.archivia-membership-duration {
+  color: #f4e4bf;
+  font-family: Georgia,serif;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.archivia-membership-caption {
+  color: #c4a66d;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+.archivia-membership-line {
+  width: 65%;
+  height: 1px;
+  margin: 18px auto;
+  background: linear-gradient(
+    90deg,transparent,#a88950,transparent
+  );
+}
+
+.archivia-membership-date {
+  color: #a99b7d;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.archivia-membership-since {
+  color: #e6d4ad;
+  font-family: Georgia,serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.archivia-membership-footer {
+  color: #84765e;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  margin-top: 18px;
+}
 
 .archivia-profile-dashboard {
   display: block;
@@ -815,6 +896,44 @@ profileMenu.innerHTML = `
   </div>
 
   <div class="archivia-profile-email" id="profile-email"></div>
+  <!-- ARCHIVIA MEMBERSHIP CARD -->
+
+<div class="archivia-membership-card">
+
+  <div class="archivia-membership-label">
+    ✦ YOUR ARCHIVIA JOURNEY ✦
+  </div>
+
+  <div class="archivia-membership-level"
+       id="archivia-membership-level">
+    MEMBER
+  </div>
+
+  <div class="archivia-membership-duration"
+       id="archivia-membership-duration">
+    0 DAYS
+  </div>
+
+  <div class="archivia-membership-caption">
+    WITH ARCHIVIA
+  </div>
+
+  <div class="archivia-membership-line"></div>
+
+  <div class="archivia-membership-date">
+    MEMBER SINCE
+  </div>
+
+  <div class="archivia-membership-since"
+       id="archivia-membership-since">
+    LOADING...
+  </div>
+
+  <div class="archivia-membership-footer">
+    KNOWLEDGE • HISTORY • DISCOVERY
+  </div>
+
+</div>
 
   <div class="archivia-profile-divider"></div>
 
@@ -1867,6 +1986,64 @@ deleteAccountForm.addEventListener("submit", async event => {
   }
 });
 
+
+function updateMembershipCard(user) {
+  const levelElement = document.getElementById("archivia-membership-level");
+  const durationElement = document.getElementById("archivia-membership-duration");
+  const sinceElement = document.getElementById("archivia-membership-since");
+
+  if (!levelElement || !durationElement || !sinceElement) return;
+
+  const creationTime = user?.metadata?.creationTime;
+  const created = creationTime ? new Date(creationTime) : null;
+
+  if (!created || Number.isNaN(created.getTime())) {
+    levelElement.textContent = "MEMBER";
+    durationElement.textContent = "DATE UNAVAILABLE";
+    sinceElement.textContent = "UNKNOWN";
+    return;
+  }
+
+  const now = new Date();
+
+  let years = now.getFullYear() - created.getFullYear();
+  let months = now.getMonth() - created.getMonth();
+  let days = now.getDate() - created.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  const totalMonths = years * 12 + months;
+
+  if (years >= 1) {
+    levelElement.textContent = "VIP MEMBER";
+    durationElement.textContent = `${years} ${years === 1 ? "YEAR" : "YEARS"}`;
+  } else if (totalMonths >= 6) {
+    levelElement.textContent = "PREMIUM MEMBER";
+    durationElement.textContent = `${totalMonths} MONTHS`;
+  } else if (totalMonths >= 1) {
+    levelElement.textContent = "ELITE MEMBER";
+    durationElement.textContent = `${totalMonths} MONTHS`;
+  } else {
+    levelElement.textContent = "MEMBER";
+    const elapsedDays = Math.max(0, Math.floor((now - created) / 86400000));
+    durationElement.textContent = `${elapsedDays} ${elapsedDays === 1 ? "DAY" : "DAYS"}`;
+  }
+
+  sinceElement.textContent = created.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  }).toUpperCase();
+}
+
 // 21. AUTHENTICATION STATE
 
 onAuthStateChanged(auth, async user => {
@@ -1886,6 +2063,7 @@ onAuthStateChanged(auth, async user => {
       const currentUser = auth.currentUser;
 
       if (!currentUser || currentUser.uid !== user.uid) return;
+      updateMembershipCard(currentUser);
 
       profileName.textContent =
         currentUser.displayName || "ARCHIVIA Member";
@@ -1912,6 +2090,7 @@ onAuthStateChanged(auth, async user => {
 
       profileName.textContent =
         user.displayName || "ARCHIVIA Member";
+      updateMembershipCard(user);
 
       document.getElementById("profile-email").textContent =
         user.email || "";
@@ -1923,6 +2102,11 @@ onAuthStateChanged(auth, async user => {
 
     profileName.textContent = "ARCHIVIA Member";
     document.getElementById("profile-email").textContent = "";
+    document.getElementById("archivia-membership-level").textContent = "MEMBER";
+
+document.getElementById("archivia-membership-duration").textContent = "0 DAYS";
+
+document.getElementById("archivia-membership-since").textContent = "MEMBER SINCE";
 
     showProfilePhoto(defaultAvatar);
   }
