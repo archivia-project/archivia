@@ -187,6 +187,56 @@ html[data-theme="light"] .hero p {
   position: relative;
   z-index: 2;
 }
+  /* ARCHIVIA CENTERED HERO SEARCH */
+
+.hero {
+  justify-content: center;
+  text-align: center;
+  padding: 90px 6%;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+  
+.hero-content.reveal {
+  opacity: 1;
+  transform: none;
+}
+.hero .label {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero .search-wrapper {
+  width: 100%;
+  max-width: 680px;
+  margin: 35px auto 24px;
+}
+
+.hero .categories {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0 auto;
+}
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: auto;
+    padding: 80px 5%;
+  }
+
+  .hero .categories {
+    gap: 8px;
+  }
+}
 .label {
   display: inline-block;
   color: #e0c27a;
@@ -1068,13 +1118,38 @@ html[data-theme="light"] .story-link:hover {
       that shape our universe.
     </p>
 
-    <a href="#documentaries" class="hero-btn">
-      EXPLORE DOCUMENTARIES →
-    </a>
+    <div class="search-wrapper">
+      <span class="search-icon">
+        <svg viewBox="0 0 24 24" width="21" height="21"
+             fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+      </span>
+
+      <input class="search" id="search" type="text"
+        placeholder="Search documentaries, topics, keywords..."
+        autocomplete="off">
+
+      <button type="button" id="clearSearch"
+        class="clear-search" aria-label="Clear search">×</button>
+    </div>
+
+    <div class="categories">
+      <button class="active" data-category="All">All Stories</button>
+      <button data-category="History">History</button>
+      <button data-category="Science">Science</button>
+      <button data-category="Nature">Nature</button>
+      <button data-category="Space">Space</button>
+      <button data-category="Biography">Biography</button>
+      <button data-category="Technology">Technology</button>
+      <button data-category="Other">Other</button>
+    </div>
 
   </div>
 </section>
-
+ 
 <!-- DOCUMENTARY GALLERY -->
 
 <section class="section" id="documentaries">
@@ -1085,41 +1160,6 @@ html[data-theme="light"] .story-link:hover {
     <p>Discover stories, knowledge and extraordinary discoveries.</p>
   </div>
 
-  <div class="search-wrapper">
-
-    <span class="search-icon">
-      <svg viewBox="0 0 24 24" width="21" height="21"
-           fill="none" stroke="currentColor"
-           stroke-width="1.8" stroke-linecap="round">
-        <circle cx="11" cy="11" r="7"></circle>
-        <path d="m16 16 4 4"></path>
-      </svg>
-    </span>
-
-    <input
-      class="search"
-      id="search"
-      type="text"
-      placeholder="Search documentaries, topics, keywords..."
-      autocomplete="off"
-    >
-
-    <button type="button" id="clearSearch" class="clear-search"
-            aria-label="Clear search">×</button>
-
-  </div>
-
-  <div class="categories">
-  <button class="active" data-category="All">All Stories</button>
-  <button data-category="History">History</button>
-  <button data-category="Science">Science</button>
-  <button data-category="Nature">Nature</button>
-  <button data-category="Space">Space</button>
-  <button data-category="Biography">Biography</button>
-  <button data-category="Technology">Technology</button>
-  <button data-category="Other">Other</button>
-</div>
-
   <div class="grid" id="grid">
 
     <article class="card" data-category="History">
@@ -1129,8 +1169,8 @@ html[data-theme="light"] .story-link:hover {
       <div class="card-content">
         <span class="tag">HISTORY</span>
         <h3>Rabindranath Tagore</h3>
-<p>Explore the life, literature, history and controversies of Rabindranath Tagore.</p>
-<a href="rabindranath.html" class="story-link">READ THE STORY →</a>
+        <p>Explore the life, literature, history and controversies of Rabindranath Tagore.</p>
+        <a href="rabindranath.html" class="story-link">READ THE STORY →</a>
       </div>
     </article>
 
@@ -1175,24 +1215,14 @@ html[data-theme="light"] .story-link:hover {
   <p class="empty" id="empty">No documentaries found.</p>
 
 </section>
-
-<!-- ABOUT -->
-
-<section class="about" id="about">
-  <div class="heading">
-    <small>OUR PURPOSE</small>
-    <h2>About ARCHIVIA</h2>
-  </div>
-
+  <section class="about" id="about">
+  <h2>About ARCHIVIA</h2>
   <p>
-    ARCHIVIA is a destination for curious minds.
-    We bring together fascinating stories, knowledge
-    and discoveries from across the world.
-    Every picture tells a story. Every story
-    opens a new world.
+    ARCHIVIA is a world of documentaries, knowledge
+    and extraordinary discoveries. Explore history,
+    science, nature and the stories that shape our world.
   </p>
 </section>
-
 <footer>
   <div class="logo">ARCHI<span>VIA</span></div>
   <p>A World of Documentaries</p>
