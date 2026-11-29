@@ -1245,6 +1245,46 @@ html[data-theme="light"] .hero {
     animation: none;
   }
 }
+
+
+/* ARCHIVIA — REFINED PREMIUM CARD GLOW */
+
+.card {
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1),
+    border-color 0.45s ease,
+    box-shadow 0.55s ease;
+}
+
+.card:hover {
+  border-color: rgba(232, 196, 119, 0.95);
+  box-shadow:
+    0 25px 55px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(195, 161, 106, 0.20),
+    inset 0 0 18px rgba(224, 194, 122, 0.035);
+}
+
+/* LIGHT MODE */
+html[data-theme="light"] .card:hover {
+  border-color: #b18b50;
+  box-shadow:
+    0 22px 45px rgba(90, 65, 25, 0.13),
+    0 0 22px rgba(177, 139, 80, 0.16);
+}
+
+/* MOBILE PERFORMANCE */
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
   
 </style>
 </head>
