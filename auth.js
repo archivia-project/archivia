@@ -79,9 +79,115 @@ accountButton.type = "button";
 accountButton.textContent = "♙ LOGIN";
 accountButton.setAttribute("aria-expanded", "false");
 
+
+const headerActions = document.createElement("div");
+headerActions.className = "archivia-header-actions";
+
+headerActions.style.cssText = `
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+  position: relative;
+`;
+
+headerActions.appendChild(accountButton);
+
+// THEME DROPDOWN
+const themeBox = document.createElement("div");
+themeBox.className = "archivia-theme";
+
+const themeButton = document.createElement("button");
+themeButton.type = "button";
+themeButton.className = "archivia-theme-button";
+themeButton.textContent = "THEME ▾";
+themeButton.setAttribute("aria-expanded", "false");
+
+const themeMenu = document.createElement("div");
+themeMenu.className = "archivia-theme-menu";
+
+themeMenu.innerHTML = `
+  <button type="button" class="archivia-theme-option" data-theme-choice="light">
+    ☀ LIGHT
+  </button>
+  <button type="button" class="archivia-theme-option" data-theme-choice="dark">
+    ☾ DARK
+  </button>
+`;
+
+themeBox.append(themeButton, themeMenu);
+headerActions.appendChild(themeBox);
+
 if (header) {
-  header.appendChild(accountButton);
+  header.appendChild(headerActions);
 }
+
+// HEADER LAYOUT
+const themeLayoutStyle = document.createElement("style");
+
+themeLayoutStyle.textContent = `
+  .archivia-main-header > .archivia-header-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  @media(max-width:560px) {
+    .archivia-main-header > .archivia-header-actions {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+`;
+
+document.head.appendChild(themeLayoutStyle);
+
+// APPLY THEME
+function applyArchiviaTheme(theme) {
+  const selectedTheme = theme === "light" ? "light" : "dark";
+
+  document.documentElement.setAttribute("data-theme", selectedTheme);
+  localStorage.setItem("archivia-theme", selectedTheme);
+
+  themeMenu.querySelectorAll(".archivia-theme-option").forEach(option => {
+    option.classList.toggle(
+      "active",
+      option.dataset.themeChoice === selectedTheme
+    );
+  });
+}
+
+// RESTORE SAVED THEME
+const savedTheme = localStorage.getItem("archivia-theme") || "dark";
+applyArchiviaTheme(savedTheme);
+
+// OPEN / CLOSE MENU
+themeButton.addEventListener("click", event => {
+  event.stopPropagation();
+
+  const isOpen = themeMenu.classList.toggle("open");
+  themeButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+// SELECT THEME
+themeMenu.querySelectorAll(".archivia-theme-option").forEach(option => {
+  option.addEventListener("click", () => {
+    applyArchiviaTheme(option.dataset.themeChoice);
+
+    themeMenu.classList.remove("open");
+    themeButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+// CLOSE WHEN CLICKING OUTSIDE
+document.addEventListener("click", event => {
+  if (!themeBox.contains(event.target)) {
+    themeMenu.classList.remove("open");
+    themeButton.setAttribute("aria-expanded", "false");
+  }
+});
 
 // 5. PREMIUM STYLES
 
