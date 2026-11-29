@@ -111,19 +111,77 @@ nav a::after {
 nav a:hover::after {
   width: 100%;
 }
+
+/* =================================
+   ARCHIVIA PREMIUM HERO
+================================= */
+
 .hero {
   min-height: 720px;
   display: flex;
   align-items: center;
   padding: 100px 9%;
   position: relative;
+
   background:
-    linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 48%, rgba(0,0,0,.15) 100%),
-    linear-gradient(0deg, #08090c 0%, transparent 45%),
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.88) 0%,
+      rgba(0,0,0,.48) 48%,
+      rgba(0,0,0,.08) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #08090c 0%,
+      transparent 55%
+    ),
     url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=2000')
     center/cover no-repeat;
+
   background-attachment: scroll;
 }
+
+/* LIGHT MODE HERO */
+html[data-theme="light"] .hero {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(248,245,237,.94) 0%,
+      rgba(248,245,237,.70) 43%,
+      rgba(248,245,237,.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #f5f2eb 0%,
+      transparent 55%
+    ),
+    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=2000')
+    center/cover no-repeat;
+}
+
+/* HERO TEXT — LIGHT MODE */
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .hero h2 {
+  color: #29251e;
+}
+
+html[data-theme="light"] .hero p {
+  color: #514b40;
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+  .hero {
+    min-height: 600px;
+    padding: 90px 6%;
+    background-position: center;
+  }
+
+  html[data-theme="light"] .hero {
+    background-position: center;
+  }
+}
+
   .hero-content {
   max-width: 900px;
   position: relative;
