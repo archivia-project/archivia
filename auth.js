@@ -451,11 +451,20 @@ authStyles.textContent = `
 }
 
 .archivia-membership-level {
-  font-family: Georgia,serif;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: Georgia, serif;
   font-size: 17px;
   font-weight: bold;
   letter-spacing: 2px;
   color: var(--tier-color);
+}
+
+#archivia-membership-symbol {
+  color: var(--tier-color);
+  font-size: 19px;
+  line-height: 1;
 }
 
 .archivia-membership-status {
@@ -967,19 +976,19 @@ profileMenu.innerHTML = `
 
   <div class="archivia-profile-email" id="profile-email"></div>
 
+
 <!-- ARCHIVIA MEMBERSHIP LEVEL -->
 
 <div class="archivia-membership-card archivia-tier-member"
      id="archivia-membership-card">
 
   <div class="archivia-membership-label">
-    <span id="archivia-membership-symbol">♙</span>
     MEMBERSHIP LEVEL
   </div>
 
-  <div class="archivia-membership-level"
-       id="archivia-membership-level">
-    MEMBER
+  <div class="archivia-membership-level">
+    <span id="archivia-membership-level">MEMBER</span>
+    <span id="archivia-membership-symbol">♙</span>
   </div>
 
   <div class="archivia-membership-status">
@@ -987,6 +996,7 @@ profileMenu.innerHTML = `
   </div>
 
 </div>
+
 
 <!-- MY ARCHIVIA JOURNEY -->
 
