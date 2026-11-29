@@ -301,30 +301,74 @@ html[data-theme="light"] .hero p {
   line-height: 1.9;
   max-width: 600px;
 }
+
+
+/* =====================================
+   ARCHIVIA — PREMIUM ADVANCED SEARCH
+===================================== */
+
 .search {
-  width: min(100%, 500px);
-  padding: 17px 22px;
+  width: 100%;
+  max-width: 680px;
+  height: 62px;
+  padding: 0 62px 0 24px;
   margin-bottom: 32px;
-  background: rgba(21, 22, 26, 0.9);
+
+  background: rgba(25, 26, 32, 0.88);
   color: #f5ead5;
-  border: 1px solid rgba(195, 161, 106, 0.25);
-  border-radius: 5px;
+
+  border: 1px solid rgba(216, 183, 126, 0.35);
+  border-radius: 8px;
   outline: none;
+
   font-family: 'Inter', sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.3px;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  transition: all 0.35s ease;
 }
 
 .search::placeholder {
-  color: #858585;
+  color: #99948a;
 }
 
 .search:focus {
-  border-color: #c3a16a;
-  box-shadow: 0 0 0 3px rgba(195, 161, 106, 0.1);
+  border-color: #d8b77e;
+  background: #1b1c22;
+  box-shadow:
+    0 0 0 4px rgba(195, 161, 106, 0.10),
+    0 15px 40px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
 }
+
+/* LIGHT THEME */
+html[data-theme="light"] .search {
+  background: rgba(255, 255, 255, 0.95);
+  color: #29251e;
+  border-color: #d8c9ad;
+  box-shadow: 0 12px 30px rgba(70, 55, 30, 0.07);
+}
+
+html[data-theme="light"] .search::placeholder {
+  color: #8c8374;
+}
+
+html[data-theme="light"] .search:focus {
+  background: #fff;
+  border-color: #98713b;
+  box-shadow: 0 0 0 4px rgba(152, 113, 59, 0.10);
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+  .search {
+    height: 56px;
+    font-size: 13px;
+    padding-left: 17px;
+  }
+}
+
 .categories {
   display: flex;
   gap: 14px;
